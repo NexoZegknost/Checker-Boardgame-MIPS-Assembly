@@ -1,0 +1,39 @@
+\chapter{Kiểm thử}\label{chap:kiem-thu}
+
+\section{Test hồi quy}
+
+MARS chạy được bằng dòng lệnh, nên mỗi test là một cặp file trong \code{tests/}: file \code{.in} chứa những gì người chơi gõ, file \code{.out} chứa toàn bộ màn hình mong đợi. Script \code{run\_tests.sh} đưa từng file \code{.in} vào chương trình rồi so kết quả với file \code{.out} bằng \code{diff}. Có 22 test, mỗi test ứng với một yêu cầu của đề hoặc một phần mở rộng; GitHub Actions chạy lại toàn bộ mỗi lần đẩy mã lên.
+
+Các ví dụ trong đề đều có test riêng: nước \code{21-17} và nước sai \code{21-13}, chuỗi \code{9x18} rồi ăn tiếp, và chuỗi \code{15x24 24x31 31x22 22x13} có phong vua giữa chừng ở hình~8. Hai test sau dùng trình xếp thế cờ để dựng đúng thế cờ trong đề.
+
+\section{Các ván mẫu}\label{sec:games}
+
+Thư mục \code{tests/games} có 5 ván trọn vẹn lấy từ bộ kiểm thử của Shiba Tutor, mỗi ván gồm \code{input.txt} (mọi dòng người chơi gõ, có cả vài nước sai) và \code{expected.txt} (toàn bộ màn hình mong đợi). \code{tests/test\_games.py} chạy chương trình trên MARS với từng \code{input.txt} và so kết quả với \code{expected.txt} đến từng ký tự. Các ván này được soạn độc lập với bài làm, nên việc khớp cả 5 ván, hơn 1\,200 bàn cờ, là bằng chứng khá chắc cho phần luật và định dạng đầu ra. \code{scripts/gui.py} là giao diện tkinter để xem lại từng nước của các ván này.
+
+\section{Đối chiếu với một mô hình viết bằng Python}
+
+Test viết tay chỉ phủ những tình huống người viết nghĩ ra. Để kiểm tra rộng hơn, luật chơi được viết lại một lần nữa bằng Python (\code{scripts/fuzz/ref.py}), độc lập với mã hợp ngữ. \code{fuzz.py} cho mô hình này chơi một ván ngẫu nhiên, thỉnh thoảng chen nước sai, đưa đúng chuỗi phím đó cho chương trình MIPS rồi so từng bàn cờ in ra với bàn cờ của mô hình. Chương trình mà nhận nước sai, từ chối nước đúng, hay ăn quân, phong vua khác mô hình thì hai dãy bàn cờ sẽ lệch nhau.
+
+Cách này đã chạy với luật của đề, bốn bộ luật có sẵn và một số tổ hợp tùy chỉnh, ở cả hai kiểu nhập và ba kiểu góc nhìn, tổng cộng vài trăm ván dài tới 260 nước. \code{fuzz\_ai.py} làm tương tự với máy: một người chơi ngẫu nhiên đấu với máy ở cả ba mức, và mọi nước máy đi đều được kiểm tra có nằm trong danh sách hợp lệ của mô hình hay không.
+
+Một lỗi lộ ra ở giai đoạn này: sau khi thêm vài chuỗi thông báo, chương trình dừng với lỗi \emph{store address not aligned on word boundary}. Vùng đệm nước đi khai báo bằng \code{.space} ngay sau các chuỗi \code{.asciiz}, nên địa chỉ của nó không còn chia hết cho~4; trước đó nó chỉ tình cờ đúng. Từ đó mọi vùng nhớ ghi theo word đều có \code{.align 2} đứng trước.
+
+\section{Số lệnh thực thi}
+
+Bảng~\ref{tab:ic} đo bằng tùy chọn \code{ic} của MARS. Một lượt của người chơi tốn khoảng sáu nghìn lệnh, phần lớn là in bàn cờ. Máy ở mức khó cần gần một triệu lệnh cho một nước đầu ván, nên trong giao diện MARS phải chờ vài giây.
+
+\begin{table}[ht]
+\centering\small
+\caption{Số lệnh MIPS thực thi}\label{tab:ic}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\bfseries Việc & \bfseries Số lệnh (xấp xỉ) \\
+\midrule
+Khởi động, in bàn cờ đầu tiên & 9\,000 \\
+Một lượt của người chơi & 6\,000 \\
+Một nước của máy, mức trung bình & 96\,000 \\
+Một nước của máy, mức khó & 950\,000 \\
+Cả ván 43 nước (test \code{m4\_full\_game}) & 256\,000 \\
+\bottomrule
+\end{tabular}
+\end{table}

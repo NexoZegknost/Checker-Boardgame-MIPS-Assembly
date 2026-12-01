@@ -1,0 +1,61 @@
+% Trang bìa. Thông tin lấy từ config/metadata.tex.
+\hypersetup{pageanchor=false}
+\newgeometry{left=2.6cm, right=2.6cm, top=3cm, bottom=3cm}
+\begin{titlepage}
+% ---------- Khung viền và họa tiết ô cờ ở bốn góc ----------
+\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+  \coordinate (A) at ([xshift=-1.5cm,yshift=-2cm]current page.north east);
+  \coordinate (B) at ([xshift=1.5cm,yshift=-2cm]current page.north west);
+  \coordinate (C) at ([xshift=1.5cm,yshift=2cm]current page.south west);
+  \coordinate (D) at ([xshift=-1.5cm,yshift=2cm]current page.south east);
+  \draw[bkxanh,line width=3pt] (A)--(B)--(C)--(D)--cycle;
+  \draw[bkxanh,line width=0.6pt] ([xshift=-0.25cm,yshift=-0.25cm]A)--([xshift=0.25cm,yshift=-0.25cm]B)
+        --([xshift=0.25cm,yshift=0.25cm]C)--([xshift=-0.25cm,yshift=0.25cm]D)--cycle;
+  % góc ô cờ 3x3 (chỉ tô ô tối)
+  \foreach \P/\sx/\sy in {B/1/-1, A/-1/-1, C/1/1, D/-1/1}{
+    \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+      \pgfmathtruncatemacro{\toi}{mod(\i+\j,2)}
+      \ifnum\toi=0
+        \fill[bkxanh] ([xshift=\sx*(0.25cm+\i*0.32cm),yshift=\sy*(0.25cm+\j*0.32cm)]\P)
+          rectangle ++(\sx*0.32cm,\sy*0.32cm);
+      \fi}}}
+\end{tikzpicture}
+
+\begin{center}
+  {\large\bfseries
+    \MakeUppercase{\DaiHoc}\\[4pt]
+    \MakeUppercase{\Truong}\\[4pt]
+    \MakeUppercase{\Khoa}\par}
+
+  \vspace*{\fill}
+  \IfFileExists{figures/hcmut.png}{\includegraphics[height=4cm]{hcmut}}{}\par
+  \vspace*{\fill}
+
+  {\Large\bfseries\color{bkxanh}\MakeUppercase{\LoaiBaoCao}\par}
+  \vspace{4pt}
+  {\large\bfseries Môn \TenMon\ifdefempty{\MaMon}{}{ (\MaMon)}\par}
+
+  \vspace{16pt}
+  {\color{bkxanh}\rule{0.85\linewidth}{1.2pt}}\par
+  \vspace{12pt}
+  \begin{minipage}{0.85\linewidth}\centering\setstretch{1.15}
+    {\LARGE\bfseries\color{bkxanh}\TieuDe\par}
+  \end{minipage}\par
+  \vspace{12pt}
+  {\color{bkxanh}\rule{0.85\linewidth}{1.2pt}}\par
+
+  \vspace*{\fill}
+  {\large\renewcommand{\arraystretch}{1.6}%
+   \begin{tabular}{@{}r@{\hspace{10pt}}l@{}}
+     \textbf{GVHD:}      & Nguyễn Thành Lộc \\
+     \textbf{Lớp:}       & L08 \\
+     \textbf{Sinh viên:} & Nguyễn Huỳnh Hữu Đức \\
+     \textbf{MSSV:}      & 2510290 \\
+   \end{tabular}\par}
+  \vspace*{\fill}
+
+  {\bfseries\MakeUppercase{\DiaDiem}, \MakeUppercase{\ThoiGian}\par}
+\end{center}
+\end{titlepage}
+\restoregeometry
+\hypersetup{pageanchor=true}

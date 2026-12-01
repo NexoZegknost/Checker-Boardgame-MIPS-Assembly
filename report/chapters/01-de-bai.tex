@@ -1,0 +1,17 @@
+\chapter{Đề bài và mức độ hoàn thành}
+
+\section{Đề bài}
+
+Đề yêu cầu viết trò chơi checkers (cờ đam kiểu Anh) cho hai người bằng hợp ngữ MIPS, chạy trên MARS và nhập xuất qua cửa sổ Run~I/O. Bàn cờ 8$\times$8, mỗi bên 12 quân đứng trên các ô tối, Đen ở dưới và đi trước. Quân thường đi chéo một ô về phía trước. Muốn ăn thì nhảy qua quân đối phương đứng kề và đáp xuống ô trống ngay sau nó; ăn xong mà còn ăn được thì phải ăn tiếp. Quân tới hàng cuối được phong vua và từ đó đi, ăn được cả hai chiều. Bên nào hết nước đi thì thua.
+
+Phần bắt buộc gồm in bàn cờ mỗi lượt, nhập nước đi bằng số ô 1--32, kiểm tra hợp lệ, ăn quân, ăn chuỗi, phong vua và báo người thắng khi một bên hết quân. Đề gợi ý thêm hai nhóm mở rộng: tiện ích cho người chơi (mục 3.1 của đề) và các bộ luật khó hơn (mục 3.2).
+
+\section{Mức độ hoàn thành}
+
+Chương trình làm đủ phần bắt buộc của đề. Bàn cờ được in lại sau mỗi nước theo đúng mẫu, người chơi nhập ô xuất phát và ô đáp bằng số ô từ 1 đến 32, nước sai bị từ chối và hỏi lại. Quân ăn bằng cách nhảy qua, ăn chuỗi là bắt buộc, quân tới hàng cuối được phong vua kể cả khi đang giữa chuỗi và ăn lùi tiếp được ngay. Khi một bên hết quân, chương trình báo người thắng và kết thúc. Lúc mở lên, chương trình vào ván ngay theo luật của đề và in từng câu giống các ví dụ trong đề.
+
+Về tiện ích cho người chơi, bàn cờ có thể in kèm khung và số ô, tự xoay về phía người đang đi, và đổi luôn cách đánh số theo phía bên Đỏ. Ngoài cách gõ hai số ô còn có cách chọn quân rồi chọn nước đi trong danh sách đánh số. Khi nước đi sai, thông báo nói rõ sai ở đâu. Bên bị chặn hết nước thì thua. Trong ván có thể cầu hòa, chơi lại từ đầu, đi lại nước trước, xem biên bản các nước đã đi và xem danh sách lệnh; ván cũng tự hòa sau 40 nước mỗi bên chỉ có vua đi mà không ăn quân. Người chơi còn có thể tự xếp một thế cờ rồi chơi tiếp từ đó.
+
+Về luật, chương trình có thêm luật bắt buộc ăn, bàn 10$\times$10 với 15 hoặc 20 quân mỗi bên, vua bay, quân thường ăn lùi và luật phải ăn được nhiều quân nhất. Các luật này bật tắt riêng được hoặc chọn theo bộ có sẵn: English, International, Brazilian và Russian. Cuối cùng là chế độ chơi với máy ở ba mức, từ đi ngẫu nhiên tới tìm kiếm nhìn trước bốn lượt.
+
+Các phần mở rộng nằm trong menu, mở bằng cách gõ \code{m} thay cho số ô, nên có thể bật và kiểm tra từng phần riêng. Mọi tính năng trên đều có test tự động và đều chạy đúng (chương~\ref{chap:kiem-thu}).

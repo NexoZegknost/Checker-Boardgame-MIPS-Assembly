@@ -1,0 +1,68 @@
+\chapter{Luật chơi cơ bản}
+
+\section{In bàn cờ}
+
+\code{display\_plain} in bàn theo mẫu của đề: ô tối trống là \code{0}, quân thường là \code{r}, \code{b}, vua là \code{R}, \code{B}. Đề để trống ô sáng, còn chương trình mặc định in ô sáng là \code{\_} cho các cột thẳng hàng, dễ đếm; kiểu để trống vẫn chọn được trong \emph{Settings}. Ký tự của một ô lấy từ một bảng 8 ký tự theo ba bit thấp của ô. Bàn được in lại đầu mỗi lượt và sau từng bước của một chuỗi ăn.
+
+\begin{lstlisting}[style=screen,caption={Bàn cờ lúc bắt đầu và lời nhắc nhập nước đi}]
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: 21
+Enter landing square: 17
+\end{lstlisting}
+
+\section{Đọc dữ liệu nhập}
+
+Syscall đọc số nguyên (mã 5) của MARS dừng chương trình với lỗi nếu người dùng gõ một ký tự không phải số. Vì thế chương trình đọc cả dòng bằng syscall 8 rồi tự phân tích trong \code{parse\_line}. Kết quả là một số, một lệnh (chữ cái đầu, có thể kèm một số), hoặc dòng không hợp lệ. Gõ nhầm chữ thì người chơi chỉ nhận thông báo lỗi và được hỏi lại, và cùng một lời nhắc nhận được cả số ô lẫn các lệnh như \code{u}, \code{d}, \code{q}.
+
+\section{Sinh nước đi}
+
+\code{gen\_simple} và \code{gen\_captures} sinh nước đi thường và nước ăn của một quân. Cả hai duyệt bốn hướng trong bảng \code{dirs}; với quân thường, chỉ nhận hướng tiến của màu quân đó. Điều kiện ăn chỉ cần hai lần đọc mảng: ô kề có quân đối phương và ô kế tiếp bằng~0. Mã nguồn~\ref{lst:gencap} có cả phần dành cho vua bay ở chương~\ref{chap:mo-rong}.
+
+\asmfile[label=lst:gencap]{Sinh nước ăn của một quân}{gen_captures.asm}
+
+\code{gen\_legal} gọi hai hàm trên cho mọi quân của bên đang đi và ghi kết quả vào \code{legal\_buf}, nước ăn đứng trước. Nếu đang giữa một chuỗi ăn, danh sách chỉ gồm các nước ăn của quân đang ăn. Nước người chơi gõ hợp lệ khi và chỉ khi nó có trong danh sách này. Kiểm tra đầu vào, liệt kê nước đi, phát hiện hết nước và máy đều dựa trên cùng danh sách đó.
+
+\section{Thực hiện một bước và ăn chuỗi}
+
+\code{apply\_step} nhận một bước đã gói, dời quân, xóa quân bị ăn và trừ số quân của bên bị ăn, phong vua nếu quân thường tới hàng cuối, rồi quyết định lượt đi. Nếu bước vừa rồi là nước ăn và quân đó còn ăn tiếp được, lượt giữ nguyên và \code{chain\_piece} ghi lại ô của quân này. Ngược lại \code{chain\_piece} về~0 và lượt chuyển cho bên kia.
+
+Phong vua được làm \emph{trước} khi kiểm tra ăn tiếp. Quân vừa được phong giữa chuỗi vì vậy ăn tiếp như một vua, tức là ăn lùi được, đúng như hình~8 của đề. Hàm trả về ba bit (có ăn quân, có phong vua, còn chuỗi) để vòng lặp in thông báo tương ứng.
+
+Hình~\ref{fig:loop} là vòng lặp trong \code{game\_run}. Khi chuỗi ăn còn mở, chương trình in bàn, in \code{Chaining possible.} và chỉ hỏi ô đáp. Nước nào không phải nước ăn của đúng quân đó đều bị từ chối, nên người chơi không bỏ dở chuỗi được.
+
+\begin{figure}[ht]
+\centering
+\input{figures/gameloop}
+\caption{Vòng lặp một ván đấu}\label{fig:loop}
+\end{figure}
+
+\begin{lstlisting}[style=screen,caption={Ví dụ trong đề: Đỏ đi 9x18 rồi phải ăn tiếp}]
+Red's turn.
+Enter starting square: 9
+Enter landing square: 18
+Captured Black's piece.
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ B _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ B _ B _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+Chaining possible.
+Enter landing square:
+\end{lstlisting}
+
+\section{Kết thúc ván}
+
+Đầu mỗi lượt, nếu \code{gen\_legal} trả về 0 thì bên đang đi thua. Phép kiểm tra này bắt được cả trường hợp hết quân (bắt buộc) lẫn trường hợp còn quân nhưng bị chặn hết.
+
+Ván mở ngay khi chạy chương trình nói đúng từng câu như trong đề: hỏi đủ ô xuất phát và ô đáp rồi mới kiểm tra, sai thì chỉ in \code{Not a valid move! Try again.}, có người thắng thì in \code{Black wins!} hoặc \code{Red wins!} rồi dừng. Các ván mở từ menu dùng thông báo chi tiết hơn ở chương~\ref{chap:mo-rong}. Tách hai chế độ như vậy để có thể nạp sẵn toàn bộ nước đi và so kết quả với một bản mẫu đến từng ký tự (mục~\ref{sec:games}).

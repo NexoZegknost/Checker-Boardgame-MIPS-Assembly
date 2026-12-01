@@ -1,20 +1,7 @@
-# Báo cáo
+# Báo cáo bài tập lớn CO2008: Checkers trên MARS MIPS
 
-Biên dịch bằng XeLaTeX (cần cho tiếng Việt và font hệ thống):
+Khung báo cáo lấy từ NexoZegknost/LaTeX-Template (HCMUT_01_Report).
 
-```bash
-cd report
-latexmk -xelatex main.tex
-```
-
-| Thư mục | Nội dung |
-|---|---|
-| `main.tex` | file gốc, chỉ gọi các phần khác |
-| `config/` | gói lệnh, kiểu trình bày mã, thông tin bìa (`meta.tex`) |
-| `frontmatter/` | trang bìa |
-| `chapters/` | các chương, mỗi chương một file |
-| `appendices/` | phụ lục |
-| `figures/` | hình vẽ TikZ |
-| `listings/` | đoạn mã trích từ `src/` |
-
-Họ tên và mã số sinh viên điền trong `config/meta.tex`.
+- Sửa thông tin bìa (GVHD, lớp, MSSV, nhóm) trong `config/metadata.tex`.
+- Nộp theo nhóm: đổi `\BaoCaoCaNhan` thành `\BaoCaoNhom` trong `main.tex` và khai báo thêm thành viên bằng `\ThanhVien`.
+- Biên dịch bằng XeLaTeX: `compile.bat` (Windows), `make`, hoặc `latexmk -xelatex -outdir=build main.tex`.

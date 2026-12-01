@@ -1,0 +1,18 @@
+% Kiểu trình bày mã hợp ngữ MIPS và kết quả trên cửa sổ Run I/O.
+\lstdefinelanguage{mips}{
+  morekeywords={add,addi,addiu,addu,sub,subu,and,andi,or,ori,xor,xori,nor,
+    sll,srl,sra,slt,slti,sltu,lw,sw,lb,lbu,sb,lh,sh,li,la,move,beq,bne,
+    beqz,bnez,blt,bgt,ble,bge,bltz,bgtz,blez,bgez,j,jal,jr,jalr,syscall,
+    mul,mult,div,mfhi,mflo,neg,not,nop},
+  morecomment=[l]{\#},
+  morestring=[b]",
+  sensitive=true}
+\lstdefinestyle{asm}{style=mauma, language=mips, basicstyle=\ttfamily\footnotesize}
+\lstdefinestyle{screen}{
+  backgroundcolor=\color{xamnhat}, basicstyle=\ttfamily\footnotesize,
+  frame=single, rulecolor=\color{xam!40}, numbers=none, xleftmargin=0pt,
+  framexleftmargin=0pt, columns=fixed, keepspaces=true, breaklines=true,
+  showstringspaces=false, captionpos=t}
+\newcommand{\asmfile}[3][]{%
+  \lstinputlisting[style=asm,caption={#2},#1]{listings/#3}}
+\newcommand{\code}[1]{\texttt{#1}}

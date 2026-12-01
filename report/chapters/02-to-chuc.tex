@@ -1,0 +1,75 @@
+\chapter{Tổ chức chương trình}
+
+\section{Các file mã nguồn}
+
+Mã nguồn gồm 13 file trong \code{src/}, khoảng 2\,900 dòng, được MARS dịch chung nhờ tùy chọn \emph{Assemble all files in directory}. Mỗi file lo một việc và chỉ công khai bằng \code{.globl} những nhãn mà file khác cần gọi. Hằng số và vài macro ngắn (in chuỗi, \code{push}, \code{pop}) nằm trong \code{include/constants.inc}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Nhiệm vụ của từng file}\label{tab:modules}
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont\bfseries File & \bfseries Nhiệm vụ \\
+\midrule
+main.asm & Điểm vào, menu chính \\
+game.asm & Vòng lặp một ván, các lệnh gõ trong ván \\
+board.asm & Mảng bàn cờ, bảng tra số ô, lưu và nạp thế cờ \\
+movegen.asm & Sinh nước đi, lọc theo bộ luật \\
+rules.asm & Thực hiện một bước: dời quân, ăn, phong vua, đổi lượt \\
+explain.asm & Tìm lý do một nước bị từ chối \\
+display.asm & In bàn cờ kiểu đề bài và kiểu có khung \\
+input.asm & Đọc một dòng, tách thành số hoặc lệnh \\
+picker.asm & Kiểu nhập chọn từ danh sách \\
+history.asm & Biên bản ván đấu, đi lại \\
+settings.asm & Tùy chọn hiển thị, kiểu nhập, bộ luật \\
+editor.asm & Xếp thế cờ tùy ý \\
+ai.asm & Máy chơi quân Đỏ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Các hàm theo quy ước gọi của MIPS: tham số trong \code{\$a0}--\code{\$a3}, kết quả trong \code{\$v0}, \code{\$v1}. Hàm nào gọi hàm khác thì cất \code{\$ra} và các thanh ghi \code{\$s} mình dùng lên stack ở đầu hàm, lấy lại trước \code{jr \$ra}.
+
+\section{Mảng bàn cờ có viền}
+
+Bàn $n\times n$ được đặt trong một mảng byte $(n+2)\times(n+2)$, vòng ô ngoài cùng mang giá trị \code{WALL} (hình~\ref{fig:mailbox}). Với $w=n+2$, ô ở hàng $r$, cột $c$ có chỉ số $\mathit{idx}=(r+1)\,w+(c+1)$.
+
+\begin{figure}[ht]
+\centering
+\input{figures/mailbox}
+\caption{Bàn 8$\times$8 nằm trong mảng 10$\times$10 có viền}\label{fig:mailbox}
+\end{figure}
+
+Đi theo một hướng chéo khi đó chỉ là cộng một hằng số $\pm(w+1)$ hoặc $\pm(w-1)$ vào chỉ số. Bước ra ngoài bàn sẽ rơi vào một ô \code{WALL} khác~0, nên mã sinh nước đi không cần so hàng, cột với biên. Vì $n$ và $w$ là biến chứ không phải hằng số, cùng một đoạn mã chạy được cho cả bàn 8$\times$8 và 10$\times$10; mảng được cấp sẵn 144 byte cho trường hợp lớn.
+
+Mỗi ô là một byte ghép từ các bit trong bảng~\ref{tab:cell}. Muốn biết ô có quân của bên $p$ hay không chỉ cần \code{ô \& p}; quân đối phương là \code{ô \& (p \^{} 3)}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Các bit của một ô}\label{tab:cell}
+\begin{tabular}{@{}>{\ttfamily}l>{\ttfamily}lp{8.6cm}@{}}
+\toprule
+\normalfont\bfseries Giá trị & \normalfont\bfseries Tên & \bfseries Ý nghĩa \\
+\midrule
+0x01 & BLACK & quân Đen \\
+0x02 & RED & quân Đỏ \\
+0x04 & KING & vua \\
+0x08 & WALL & ô viền \\
+0x10 & GHOST & đã bị ăn trong lượt này nhưng chưa nhấc khỏi bàn (mục~\ref{sec:ghost}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Số ô và cách gói một nước đi}
+
+Các ô tối được đánh số từ 1 theo từng hàng, từ trên xuống. Khi dựng bàn, \code{board\_clear} tạo hai bảng tra: \code{sq\_to\_idx} đổi số ô sang chỉ số mảng, \code{idx\_to\_sq} đổi ngược lại. Mọi số ô người chơi gõ vào đều đi qua \code{cell\_of\_sq}, mọi số ô in ra đều đi qua \code{sq\_of\_cell}. Nhờ vậy, khi cần đánh số theo phía bên Đỏ (mục~\ref{sec:xoay}) chỉ phải sửa hai hàm này.
+
+Một bước đi được gói trong một word: byte thấp là ô xuất phát, byte kế là ô đáp, byte thứ ba là ô bị nhảy qua (bằng 0 nếu không ăn). Một lượt ăn chuỗi là nhiều bước liên tiếp. Danh sách nước đi vì thế là một mảng word, và so khớp ``từ ô $a$ tới ô $b$'' chỉ cần so 16 bit thấp.
+
+\section{Thế cờ là một khối nhớ liền}\label{sec:state}
+
+Mọi dữ liệu thay đổi trong một ván được khai báo liền nhau giữa hai nhãn \code{state} và \code{state\_end}: mảng bàn cờ, lượt đi, quân đang ăn chuỗi, số quân mỗi bên, bộ đếm hòa, độ dài biên bản và lời cầu hòa, tổng cộng 43 word. \code{state\_save} và \code{state\_load} chép nguyên khối này.
+
+\asmfile[label=lst:state]{Lưu một thế cờ}{state_save.asm}
+
+Cách khai báo này về sau cho ba tính năng gần như không tốn thêm mã: đi lại, chơi lại từ đầu, và ``đi thử rồi trả lại'' mà luật ăn nhiều quân nhất và máy đều cần.
