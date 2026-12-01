@@ -1,5 +1,8 @@
 # Checkers for MARS - program entry and main menu.
 # Assemble with "Assemble all files in directory" turned on.
+#
+# The program starts straight into a game with the assignment's rules and
+# output. Typing m instead of a square opens the menu with everything else.
 
 .include "include/constants.inc"
 
@@ -22,13 +25,17 @@ msg_rules:      .ascii  "\nHow to play\n"
                 .ascii  "- You win when your opponent has no pieces or no legal move left.\n"
                 .ascii  "- The dark squares are numbered row by row from the top left; the\n"
                 .ascii  "  framed board style in the settings shows the numbers.\n"
-                .ascii  "- During a game type h to see the extra commands.\n"
+                .ascii  "- During a game type h to see the extra commands, m opens this menu.\n"
                 .ascii  "- These are the rules of the base game. Under Settings you can switch to\n"
                 .ascii  "  English, International, Brazilian or Russian draughts, or mix your own\n"
                 .asciiz "  rules (mandatory capture, 10x10 board, flying kings and so on).\n"
 
 .text
 main:
+        jal     board_reset
+        li      $a0, 1
+        jal     game_run
+        bnez    $v0, quit_now           # the game was played out, stop like the handout does
         print_str(msg_title)
 menu:
         print_str(msg_menu)
@@ -44,6 +51,7 @@ menu:
 
 menu_play:
         jal     board_reset
+        li      $a0, 0
         jal     game_run
         j       menu
 
@@ -61,5 +69,6 @@ menu_rules:
 
 menu_quit:
         print_str(msg_goodbye)
+quit_now:
         li      $v0, SYS_EXIT
         syscall

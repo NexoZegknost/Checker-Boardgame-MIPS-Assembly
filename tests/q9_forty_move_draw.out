@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -13,761 +23,761 @@ Position editor (standard square numbers, Black at the bottom)
   s     starting position
   t     change the side to move
   p     play from here q     back to the menu
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  B   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   R
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 40 moves each without a capture or a man moving: the game is a draw.
 Type l to see the moves of this game, or press Enter to continue: Moves so far:
   1. Black 29-25
@@ -868,7 +878,7 @@ How to play
 - You win when your opponent has no pieces or no legal move left.
 - The dark squares are numbered row by row from the top left; the
   framed board style in the settings shows the numbers.
-- During a game type h to see the extra commands.
+- During a game type h to see the extra commands, m opens this menu.
 - These are the rules of the base game. Under Settings you can switch to
   English, International, Brazilian or Russian draughts, or mix your own
   rules (mandatory capture, 10x10 board, flying kings and so on).

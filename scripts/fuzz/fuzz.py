@@ -49,8 +49,10 @@ def run(inp):
     return r.stdout
 
 def boards_of(out,n):
+    # skip the game the program starts with, the fuzzed game comes after the menu
+    out=out.split('Game stopped.\n',1)[-1]
     for p in PROMPTS: out=out.replace(p,'')
-    lines=[l for l in out.split('\n') if re.fullmatch(r'[ 0brBRx]+',l) and l.strip()]
+    lines=[l.replace('_',' ').rstrip() for l in out.split('\n') if re.fullmatch(r'[_ 0brBRx]+',l) and l.strip()]
     return [lines[i:i+n] for i in range(0,len(lines),n)]
 
 # name: (keys typed in the settings menu, board size, rows of men, model flags)
@@ -77,7 +79,7 @@ if __name__=='__main__':
     ap.add_argument('--cfg',default='base'); ap.add_argument('--plies',type=int,default=120)
     A=ap.parse_args(); fails=0
     cset,n,rows,flags=CONFIGS[A.cfg]
-    pre=['2']+['2']*A.persp+(['3'] if A.list else [])+cset+['0','1']
+    pre=['m','2']+['2']*A.persp+(['3'] if A.list else [])+cset+['0','1']
     for seed in range(A.a,A.b):
         g,inp,boards,over=play(seed,maxplies=A.plies,prefix=pre,persp=A.persp,listmode=A.list,n=n,rows=rows,flags=flags)
         out=run(inp); got=boards_of(out,g.n)

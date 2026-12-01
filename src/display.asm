@@ -20,11 +20,11 @@ str_score_r:    .asciiz "   Red: "
 
 display_board:
         lw      $t0, opt_view
-        bnez    $t0, display_framed
+        beq     $t0, 1, display_framed
         # falls through to the plain board
 
-# Board in the layout from the assignment handout:
-# blank for light squares, 0 for an empty dark square, r/b men, R/B kings.
+# Board in the layout from the assignment handout: 0 for an empty dark
+# square, r/b men, R/B kings. Light squares are _ (style 0) or blank (style 2).
 display_plain:
         addi    $sp, $sp, -16
         sw      $ra, 12($sp)
@@ -42,7 +42,10 @@ dp_col:
         jal     screen_cell
         bnez    $v1, dp_dark
 
-        # no trailing blank at the end of a row
+        li      $t4, '_'
+        lw      $t0, opt_view
+        beqz    $t0, dp_put
+        # blank style: no trailing blank at the end of a row
         addi    $t3, $s2, -1
         beq     $s1, $t3, dp_next
         li      $t4, ' '

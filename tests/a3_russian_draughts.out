@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -7,7 +17,7 @@
  0) Quit
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : assignment (capturing is optional)
@@ -16,7 +26,7 @@ Settings (pick a line to change it)
  0) Back
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : English draughts (capturing is mandatory)
@@ -25,7 +35,7 @@ Settings (pick a line to change it)
  0) Back
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : International draughts (10x10, flying kings, longest capture)
@@ -34,7 +44,7 @@ Settings (pick a line to change it)
  0) Back
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : Brazilian draughts (International rules on 8x8)
@@ -43,7 +53,7 @@ Settings (pick a line to change it)
  0) Back
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : Russian draughts (8x8, flying kings)
@@ -64,79 +74,79 @@ Position editor (standard square numbers, Black at the bottom)
   s     starting position
   t     change the side to move
   p     play from here q     back to the menu
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   b   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ b _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   b   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ b _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   b   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ b _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   b   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ b _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
 Enter starting square: Enter landing square: Captured Red's piece.
-  0   0   0   R
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   b   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ R
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ b _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   R   0   0
-0   0   b   0
-  0   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ R _ 0 _ 0
+0 _ 0 _ b _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
 Enter starting square: Enter landing square: Captured Red's piece.
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   b   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ b _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red has no pieces left.
 Black wins!
 Type l to see the moves of this game, or press Enter to continue: 
@@ -153,80 +163,80 @@ Position editor (standard square numbers, Black at the bottom)
   s     starting position
   t     change the side to move
   p     play from here q     back to the menu
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   r   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   r   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   R   0   0   0
-0   0   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   r   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ R _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black to move.
-edit>   R   0   0   0
-0   0   0   0
-  0   r   0   0
-0   0   0   0
-  0   0   0   0
-0   r   0   0
-  0   0   0   0
-B   0   0   0
+edit> _ R _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+B _ 0 _ 0 _ 0 _
 Black's turn.
 Enter starting square: Enter landing square: Not a valid move! You have to land on a square from which the piece can keep capturing. Try again.
 Enter starting square: Enter landing square: Captured Red's piece.
-  R   0   0   0
-0   0   0   0
-  0   r   0   0
-0   0   B   0
-  0   0   0   0
-0   x   0   0
-  0   0   0   0
-0   0   0   0
+_ R _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ 0 _ B _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ x _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Chaining possible.
 Enter landing square: Captured Red's piece.
-  R   0   0   0
-0   B   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ R _ 0 _ 0 _ 0
+0 _ B _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
 Enter starting square: Game stopped.
 
@@ -243,80 +253,80 @@ Position editor (standard square numbers, Black at the bottom)
   s     starting position
   t     change the side to move
   p     play from here q     back to the menu
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  b   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   r   0   0
-  b   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   r   0   0
-  b   0   r   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ b _ 0 _ r _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   r   0   0
-  b   0   r   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   R
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ b _ 0 _ r _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
 Black to move.
-edit>   0   0   0   0
-0   r   0   0
-  b   0   r   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   R
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ r _ 0 _ 0 _
+_ b _ 0 _ r _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
 Black's turn.
 Enter starting square: Enter landing square: Captured Red's piece.
 Black's man becomes a king.
-  0   B   0   0
-0   x   0   0
-  0   0   r   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   R
+_ 0 _ B _ 0 _ 0
+0 _ x _ 0 _ 0 _
+_ 0 _ 0 _ r _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
 Chaining possible.
 Enter landing square: Captured Red's piece.
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   B
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   R
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ B _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ R _
 Red's turn.
 Enter starting square: Game stopped.
 

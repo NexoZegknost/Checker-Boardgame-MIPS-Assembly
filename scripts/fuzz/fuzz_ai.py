@@ -22,7 +22,13 @@ def game(seed, cfg, level, maxturns=60):
             ch=os.read(p.stdout.fileno(),4096)
             if not ch: raise RuntimeError('eof: '+buf.decode()[-300:])
             buf+=ch
-    for x in ['2']+cset+['5']*level+['0','1']: send(x)
+    for x in ['m','2']+cset+['5']*level+['0','1']: send(x)
+    # the program starts with a game of its own; m leaves it for the menu
+    while b'Game stopped.\n' not in buf:
+        ch=os.read(p.stdout.fileno(),4096)
+        if not ch: raise RuntimeError('eof before the menu')
+        buf+=ch
+    buf=buf.split(b'Game stopped.\n',1)[1]
     P=["Enter starting square: ","Enter landing square: ","or press Enter to continue: "]
     result='unfinished'; turns=0
     def absorb(out):

@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -13,146 +23,146 @@ Position editor (standard square numbers, Black at the bottom)
   s     starting position
   t     change the side to move
   p     play from here q     back to the menu
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   r   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   r   0
-  0   0   b   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ 0 _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   r   0
-  0   0   b   0
-0   0   0   0
-  0   0   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ 0 _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   r   0
-  0   0   b   0
-0   0   0   0
-  0   b   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ 0 _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   r   0
-  b   0   b   0
-0   0   0   0
-  0   b   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ b _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   r   0
-  b   0   b   0
-0   0   0   0
-  0   b   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ b _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Black to move.
-edit>   0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   r   0
-  b   0   b   0
-0   0   0   0
-  0   b   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ b _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Red to move.
-edit>   0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   r   0
-  b   0   b   0
-0   0   0   0
-  0   b   b   0
-0   0   0   0
+edit> _ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ r _ 0 _
+_ b _ 0 _ b _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
 Enter starting square: Enter landing square: Captured Black's piece.
-  0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   0   0
-  b   0   0   0
-0   0   0   r
-  0   b   b   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ r _
+_ 0 _ b _ b _ 0
+0 _ 0 _ 0 _ 0 _
 Chaining possible.
 Enter landing square: Captured Black's piece.
 Red's man becomes a king.
-  0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   0   0
-  b   0   0   0
-0   0   0   0
-  0   b   0   0
-0   0   R   0
+_ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ b _ 0 _ 0
+0 _ 0 _ R _ 0 _
 Chaining possible.
 Enter landing square: Captured Black's piece.
-  0   0   0   0
-b   0   0   0
-  0   0   0   0
-0   0   0   0
-  b   0   0   0
-0   R   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ R _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Chaining possible.
 Enter landing square: Captured Black's piece.
-  0   0   0   0
-b   0   0   0
-  0   0   0   0
-R   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+b _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+R _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
 Enter starting square: Enter landing square: Black's man becomes a king.
-  B   0   0   0
-0   0   0   0
-  0   0   0   0
-R   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+_ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+R _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Red's turn.
-Enter starting square: Enter landing square:   B   0   0   0
-0   0   0   0
-  R   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   0   0
+Enter starting square: Enter landing square: _ B _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ R _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Black's turn.
 Enter starting square: Game stopped.
 

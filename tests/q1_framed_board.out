@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -7,7 +17,7 @@
  0) Quit
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : assignment (capturing is optional)

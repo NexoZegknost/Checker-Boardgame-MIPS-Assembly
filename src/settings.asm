@@ -11,7 +11,7 @@
 .eqv RULE_VARS   8              # words in one preset row
 
 .data
-opt_view:       .word 0         # 0 = plain, 1 = framed with square numbers
+opt_view:       .word 0         # 0 = plain with _, 1 = framed, 2 = plain with blanks
 opt_persp:      .word 0         # 0 = fixed, 1 = board turns, 2 = board and numbers turn
 opt_input:      .word 0         # 0 = type both squares, 1 = choose from a list
 opt_rules:      .word 0         # index into presets, or CUSTOM_SET
@@ -45,8 +45,9 @@ msg_custom:     .asciiz "\nCustom rules (pick a line to change it)\n"
 msg_custom_f:   .asciiz " 0) Back\n"
 
 lbl_view:       .asciiz "Board style  : "
-view_plain:     .asciiz "plain, as in the assignment"
+view_plain:     .asciiz "plain, light squares as _"
 view_framed:    .asciiz "framed, with square numbers"
+view_blank:     .asciiz "plain, light squares left blank"
 
 lbl_persp:      .asciiz "Point of view: "
 persp_fixed:    .asciiz "Black always at the bottom"
@@ -90,7 +91,7 @@ str_off:        .asciiz "off"
 str_on:         .asciiz "on"
 
                 .align 2
-view_names:     .word view_plain, view_framed
+view_names:     .word view_plain, view_framed, view_blank
 persp_names:    .word persp_fixed, persp_turn, persp_both
 input_names:    .word input_type, input_list
 rules_names:    .word rules_base, rules_english, rules_intl, rules_brazil, rules_russian, rules_custom
@@ -101,7 +102,7 @@ board_names:    .word board_8, board_10_15, board_10_20
 onoff_names:    .word str_off, str_on
 
 # one row per option: label, variable, how many values, names of the values
-options:        .word lbl_view,  opt_view,  2, view_names
+options:        .word lbl_view,  opt_view,  3, view_names
                 .word lbl_persp, opt_persp, 3, persp_names
                 .word lbl_input, opt_input, 2, input_names
                 .word lbl_rules, opt_rules, 6, rules_names

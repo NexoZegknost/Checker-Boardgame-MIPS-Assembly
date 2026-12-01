@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -7,7 +17,7 @@
  0) Quit
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : assignment (capturing is optional)
@@ -16,7 +26,7 @@ Settings (pick a line to change it)
  0) Back
 > 
 Settings (pick a line to change it)
- 1) Board style  : plain, as in the assignment
+ 1) Board style  : plain, light squares as _
  2) Point of view: Black always at the bottom
  3) Move entry   : type the starting and landing squares
  4) Rules        : English draughts (capturing is mandatory)
@@ -29,86 +39,86 @@ Settings (pick a line to change it)
  3) Set up a position
  4) How to play
  0) Quit
->   r   r   r   r
-r   r   r   r
-  r   r   r   r
-0   0   0   0
-  0   0   0   0
-b   b   b   b
-  b   b   b   b
-b   b   b   b
+> _ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
 Black's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   r   r   r
-  r   r   r   r
-0   0   0   0
-  b   0   0   0
-0   b   b   b
-  b   b   b   b
-b   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
 Red's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   r   r   r
-  0   r   r   r
-r   0   0   0
-  b   0   0   0
-0   b   b   b
-  b   b   b   b
-b   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ r _ r _ r _
+_ 0 _ r _ r _ r
+r _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+0 _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
 Black's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   r   r   r
-  0   r   r   r
-r   0   0   0
-  b   0   0   0
-b   b   b   b
-  0   b   b   b
-b   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ r _ r _ r _
+_ 0 _ r _ r _ r
+r _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ 0 _ b _ b _ b
+b _ b _ b _ b _
 Red's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   0   r   r
-  r   r   r   r
-r   0   0   0
-  b   0   0   0
-b   b   b   b
-  0   b   b   b
-b   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ r _ r
+r _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ 0 _ b _ b _ b
+b _ b _ b _ b _
 Black's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   0   r   r
-  r   r   r   r
-r   0   0   0
-  b   0   0   0
-b   b   b   b
-  b   b   b   b
-0   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ r _ r
+r _ 0 _ 0 _ 0 _
+_ b _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Red's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   0   r   r
-  r   r   0   r
-r   0   r   0
-  b   0   0   0
-b   b   b   b
-  b   b   b   b
-0   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ 0 _ r
+r _ 0 _ r _ 0 _
+_ b _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Black's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   0   r   r
-  r   r   0   r
-r   0   r   0
-  b   b   0   0
-b   b   0   b
-  b   b   b   b
-0   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ 0 _ r
+r _ 0 _ r _ 0 _
+_ b _ b _ 0 _ 0
+b _ b _ 0 _ b _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Red's turn.
-Enter starting square: Enter landing square:   r   r   r   r
-r   0   r   r
-  r   r   0   r
-r   0   0   0
-  b   b   r   0
-b   b   0   b
-  b   b   b   b
-0   b   b   b
+Enter starting square: Enter landing square: _ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ 0 _ r
+r _ 0 _ 0 _ 0 _
+_ b _ b _ r _ 0
+b _ b _ 0 _ b _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Black's turn.
 Enter starting square: Not a valid move! You have to capture this turn and the piece on square 22 cannot. Try again.
 Enter starting square: Not a valid move! You have to capture this turn and the piece on square 26 cannot. Try again.
@@ -118,25 +128,25 @@ Enter starting square: Not a valid move! You have to capture this turn and the p
 Enter starting square: Not a valid move! Square 14 is empty. Try again.
 Enter starting square: Enter landing square: Not a valid move! You have to capture when you can. Try again.
 Enter starting square: Enter landing square: Captured Red's piece.
-  r   r   r   r
-r   0   r   r
-  r   r   0   r
-r   0   b   0
-  b   b   0   0
-b   b   0   0
-  b   b   b   b
-0   b   b   b
+_ r _ r _ r _ r
+r _ 0 _ r _ r _
+_ r _ r _ 0 _ r
+r _ 0 _ b _ 0 _
+_ b _ b _ 0 _ 0
+b _ b _ 0 _ 0 _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Chaining possible.
 Enter landing square: Not a valid move! You must keep capturing with the piece on square 15. Try again.
 Enter landing square: Captured Red's piece.
-  r   r   r   r
-r   b   r   r
-  r   0   0   r
-r   0   0   0
-  b   b   0   0
-b   b   0   0
-  b   b   b   b
-0   b   b   b
+_ r _ r _ r _ r
+r _ b _ r _ r _
+_ r _ 0 _ 0 _ r
+r _ 0 _ 0 _ 0 _
+_ b _ b _ 0 _ 0
+b _ b _ 0 _ 0 _
+_ b _ b _ b _ b
+0 _ b _ b _ b _
 Red's turn.
 Enter starting square: Game stopped.
 

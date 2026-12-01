@@ -1,5 +1,10 @@
 # The game loop: whose turn it is, asking for moves, checking them.
 # While a move is being asked the player can also type a command, see msg_help.
+#
+# game_run is called with a0 = 1 for the game that starts with the program.
+# That one talks exactly like the examples in the assignment: both squares
+# are read before the move is checked, a wrong move only gets
+# "Not a valid move! Try again." and nothing else is printed.
 
 .include "include/constants.inc"
 
@@ -7,6 +12,7 @@
 
 .data
 msg_turn:       .asciiz "'s turn.\n"
+msg_invalid:    .asciiz "Not a valid move! Try again.\n"
 msg_ask_start:  .asciiz "Enter starting square: "
 msg_ask_land:   .asciiz "Enter landing square: "
 msg_unknown:    .asciiz "Unknown command.\n"
@@ -29,7 +35,7 @@ msg_help:       .ascii  "Instead of a square you can type:\n"
                 .ascii  "  u  take back the last move\n"
                 .ascii  "  d  offer a draw, or accept the one on the table\n"
                 .ascii  "  r  start the game over\n"
-                .asciiz "  q  leave the game and go back to the menu\n"
+                .asciiz "  m  leave the game and open the menu (q does the same)\n"
 msg_undone:     .asciiz "Took back the last move.\n"
 msg_no_undo:    .asciiz "There is nothing to take back.\n"
 msg_offers:     .asciiz " offers a draw. "
@@ -39,6 +45,8 @@ msg_quiet_draw: .asciiz "40 moves each without a capture or a man moving: the ga
 msg_after:      .asciiz "Type l to see the moves of this game, or press Enter to continue: "
 
                 .align 2
+plain_io:       .word 0         # 1 = talk like the assignment examples
+game_result:    .word 0         # 1 = the game reached a result
 start_state:    .space STATE_BYTES
 
 msg_pick:       .asciiz "Choose a piece: "
@@ -48,6 +56,8 @@ msg_bad_pick:   .asciiz "Please pick a number from the list.\n"
 
 .text
 
+# a0 = 1 for the assignment's way of talking (see the top of the file).
+# v0 = 1 if the game ended with a result, 0 if the player left it.
 game_run:
         addi    $sp, $sp, -24
         sw      $ra, 20($sp)
@@ -56,6 +66,8 @@ game_run:
         sw      $s2, 8($sp)
         sw      $s3, 4($sp)
         sw      $s4, 0($sp)
+        sw      $a0, plain_io
+        sw      $zero, game_result
 
         # the caller has set up the board; keep a copy for "start over"
         la      $a0, start_state
@@ -73,6 +85,8 @@ g_turn:
 
         # no legal move: the side to move has lost
         lw      $s0, turn
+        lw      $t0, plain_io
+        bnez    $t0, g_winner
         move    $a0, $s0
         jal     print_side
         lw      $t0, count_black
@@ -85,6 +99,7 @@ g_lost_why:
 g_lost_say:
         li      $v0, SYS_PRINT_STR
         syscall
+g_winner:
         xori    $a0, $s0, COLOR_MASK
         jal     print_side
         print_str(msg_wins)
@@ -135,8 +150,13 @@ g_human:
         lw      $t0, chain_piece
         lw      $t1, opt_input
         bnez    $t1, g_input_list
+        lw      $t2, plain_io
+        bnez    $t2, g_human_plain
         bnez    $t0, g_chain_ask
         j       g_ask
+g_human_plain:
+        bnez    $t0, g_chain_plain
+        j       g_ask_plain
 g_input_list:
         move    $s2, $t0
         bnez    $t0, g_list
@@ -169,6 +189,41 @@ g_ask:
         jal     explain_landing
         j       g_ask
 
+# the assignment's way: read both squares, then check
+g_ask_plain:
+        la      $a0, msg_ask_start
+        jal     prompt_line
+        beq     $v0, P_CMD, g_command
+        move    $s3, $v1                # 0 if the line was not a number
+        la      $a0, msg_ask_land
+        jal     prompt_line
+        beq     $v0, P_CMD, g_command
+        move    $s4, $v1
+        move    $a0, $s3
+        jal     cell_of_sq
+        move    $s2, $v0
+        move    $a0, $s4
+        jal     cell_of_sq
+        move    $a0, $s2
+        move    $a1, $v0
+        jal     find_move
+        bnez    $v0, g_play
+        print_str(msg_invalid)
+        j       g_ask_plain
+
+g_chain_plain:
+        la      $a0, msg_ask_land
+        jal     prompt_line
+        beq     $v0, P_CMD, g_command
+        move    $a0, $v1
+        jal     cell_of_sq
+        lw      $a0, chain_piece
+        move    $a1, $v0
+        jal     find_move
+        bnez    $v0, g_play
+        print_str(msg_invalid)
+        j       g_chain_plain
+
 g_play:
         lw      $s0, turn               # who is moving, apply_step may pass the turn
         move    $s2, $v0
@@ -187,6 +242,8 @@ g_play:
 g_played:
         andi    $t0, $s1, STEP_PROMOTED
         beqz    $t0, g_next
+        lw      $t0, plain_io
+        bnez    $t0, g_next
         move    $a0, $s0
         jal     print_side
         print_str(msg_crowned)
@@ -227,6 +284,7 @@ g_chain_ask:
 g_command:
         ori     $v1, $v1, 0x20
         beq     $v1, 'q', g_quit
+        beq     $v1, 'm', g_quit
         beq     $v1, 'r', g_restart
         beq     $v1, 'h', g_help
         beq     $v1, 'l', g_log
@@ -293,6 +351,10 @@ g_quit:
         j       g_leave
 
 g_over:
+        li      $t0, 1
+        sw      $t0, game_result
+        lw      $t0, plain_io
+        bnez    $t0, g_leave
         la      $a0, msg_after
         jal     prompt_line
         bne     $v0, P_CMD, g_leave
@@ -300,6 +362,7 @@ g_over:
         bne     $v1, 'l', g_leave
         jal     log_print
 g_leave:
+        lw      $v0, game_result
         lw      $s4, 0($sp)
         lw      $s3, 4($sp)
         lw      $s2, 8($sp)

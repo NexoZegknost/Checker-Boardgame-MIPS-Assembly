@@ -1,3 +1,13 @@
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: Game stopped.
 === Checkers ===
 
  1) New game
@@ -5,14 +15,14 @@
  3) Set up a position
  4) How to play
  0) Quit
->   r   r   r   r
-r   r   r   r
-  r   r   r   r
-0   0   0   0
-  0   0   0   0
-b   b   b   b
-  b   b   b   b
-b   b   b   b
+> _ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
 Black's turn.
 Enter starting square: Game stopped.
 

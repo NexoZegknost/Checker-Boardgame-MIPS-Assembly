@@ -111,6 +111,7 @@ ed_turn:
 
 ed_play:
         jal     count_pieces
+        li      $a0, 0
         jal     game_run
 ed_leave:
         lw      $s1, 0($sp)
