@@ -6,7 +6,7 @@ Mỗi mục dưới đây nêu lý do chọn tính năng và cách hiện thực
 
 \textbf{Lý do.} Ở kiểu hiển thị của đề, người chơi phải tự đếm để biết quân mình đứng ở ô số mấy; đây là chỗ dễ gõ sai nhất.
 
-\textbf{Cách làm.} \code{display\_framed} in mỗi ô tối kèm số ô và quân đứng trên đó, thêm khung và dòng đếm quân ở dưới. Số ô lấy qua \code{sq\_of\_cell} nên luôn khớp với cách đánh số đang dùng.
+\textbf{Cách làm.} \code{display\_framed} in mỗi ô tối kèm số ô và quân đứng trên đó, thêm khung và dòng đếm quân ở dưới. Số ô lấy qua \code{sq\_of\_cell} nên luôn khớp với cách đánh số đang dùng. Tùy chọn \emph{Board style} có ba giá trị: ô sáng in là \code{\_} (mặc định), có khung, và ô sáng để trống như đề.
 
 \begin{lstlisting}[style=screen,caption={Ba hàng đầu của bàn cờ có khung}]
   +----+----+----+----+----+----+----+----+
@@ -46,7 +46,7 @@ Your choice:
 
 \textbf{Lý do.} Câu \code{Not a valid move!} không cho người chơi biết mình sai ở đâu.
 
-\textbf{Cách làm.} Ô xuất phát được kiểm tra ngay khi gõ: không phải số, ngoài bàn, ô trống, quân của đối phương, hoặc quân không có nước đi. Nếu ô đáp sai, \code{explain\_landing} tính khoảng cách hàng và cột giữa hai ô rồi xét lần lượt: ô đáp đã có quân, không nằm trên đường chéo, quân thường đi lùi, quá xa, không có gì để nhảy qua, nhảy qua quân mình, hoặc đang ăn chuỗi mà đi nước khác. Thông báo vẫn mở đầu bằng \code{Not a valid move!} và kết thúc bằng \code{Try again.} như trong đề.
+\textbf{Cách làm.} Phần này dùng cho các ván mở từ menu; ván khởi động giữ đúng câu của đề. Ô xuất phát được kiểm tra ngay khi gõ: không phải số, ngoài bàn, ô trống, quân của đối phương, hoặc quân không có nước đi. Nếu ô đáp sai, \code{explain\_landing} tính khoảng cách hàng và cột giữa hai ô rồi xét lần lượt: ô đáp đã có quân, không nằm trên đường chéo, quân thường đi lùi, quá xa, không có gì để nhảy qua, nhảy qua quân mình, hoặc đang ăn chuỗi mà đi nước khác. Thông báo vẫn mở đầu bằng \code{Not a valid move!} và kết thúc bằng \code{Try again.} như trong đề.
 
 \begin{lstlisting}[style=screen,caption={Một số thông báo lỗi}]
 Not a valid move! Square 13 is not on a diagonal from square 21. Try again.
@@ -67,7 +67,7 @@ Not a valid move! You must keep capturing with the piece on square 15. Try again
 
 \section{Chơi lại không cần thoát (Q8)}
 
-Chương trình có menu chính; ván kết thúc hoặc lệnh \code{q} đưa về menu. Lệnh \code{r} trong ván nạp lại bản lưu thế cờ lúc bắt đầu ván (mục~\ref{sec:state}), nên chơi lại đúng cả thế cờ tự xếp.
+Chương trình có menu chính, mở bằng lệnh \code{m} trong ván khởi động; các ván mở từ menu khi kết thúc hoặc khi gõ \code{m}, \code{q} thì quay về menu. Lệnh \code{r} trong ván nạp lại bản lưu thế cờ lúc bắt đầu ván (mục~\ref{sec:state}), nên chơi lại đúng cả thế cờ tự xếp.
 
 \section{Các tiện ích tự đề xuất (Q9)}
 

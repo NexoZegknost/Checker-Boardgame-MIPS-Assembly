@@ -1,14 +1,18 @@
 # Kịch bản demo
 
-Mỗi dòng là một chuỗi phím gõ lần lượt, sau mỗi mục cách nhau bởi dấu phẩy là một lần Enter. Các dòng nối tiếp nhau trong cùng một lần chạy, bắt đầu từ menu chính; tùy chọn đã bật ở dòng trước vẫn còn hiệu lực ở dòng sau.
+Mỗi dòng là một chuỗi phím gõ lần lượt, sau mỗi mục cách nhau bởi dấu phẩy là một lần Enter. Các dòng nối tiếp nhau trong cùng một lần chạy, bắt đầu ngay khi mở chương trình; tùy chọn đã bật ở dòng trước vẫn còn hiệu lực ở dòng sau.
+
+Trước buổi demo có thể mở `python3 scripts/gui.py`, chọn một ván trong danh sách và bấm **Tự chạy** để giới thiệu nhanh luật chơi.
 
 ## 1. Phần bắt buộc
 
+Chương trình mở lên là vào ván ngay, nói đúng như các ví dụ trong đề.
+
 | Trình bày | Gõ | Điều cần chỉ ra |
 |---|---|---|
-| Nước đi sai (ví dụ của đề) | `1`, `21`, `13` | Thông báo `Not a valid move!` và hỏi lại |
-| Nước đi hợp lệ | `21`, `17` | Bàn in đúng mẫu đề, chuyển sang lượt Đỏ |
-| Thoát ván | `q` | Về menu, chương trình không kết thúc |
+| Nước đi sai (ví dụ của đề) | `21`, `13` | Hỏi đủ hai ô, rồi `Not a valid move! Try again.` |
+| Nước đi hợp lệ | `21`, `17` | Bàn in đúng mẫu, chuyển sang lượt Đỏ |
+| Mở menu | `m` | Rời ván đang chơi, hiện menu chính. Các ván mở từ menu báo lỗi chi tiết hơn |
 | Ăn chuỗi (ví dụ mục 2.2 của đề) | `3`, `r 9`, `B 14`, `B 15`, `B 22`, `B 23`, `t`, `p`, `9`, `18` | `Captured Black's piece.`, `Chaining possible.`, chỉ hỏi ô đáp |
 | Không bỏ chuỗi được | `17` | Bị từ chối, vẫn hỏi ô đáp |
 | Kết thúc chuỗi | `27`, rồi `q` | Lượt chuyển cho Đen |

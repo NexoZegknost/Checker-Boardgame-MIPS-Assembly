@@ -2,17 +2,17 @@
 
 \section{Hiển thị bàn cờ}
 
-Hàm \code{display\_plain} in bàn đúng theo mẫu của đề: ô sáng là khoảng trắng, ô tối trống là \code{0}, quân thường là \code{r} và \code{b}, vua là \code{R} và \code{B}. Ký tự của một ô lấy từ một bảng 8 ký tự theo ba bit thấp của ô. Bàn được in lại ở đầu mỗi lượt và sau mỗi bước của một chuỗi ăn.
+Hàm \code{display\_plain} in bàn theo mẫu của đề: ô tối trống là \code{0}, quân thường là \code{r} và \code{b}, vua là \code{R} và \code{B}. Đề để trống ô sáng; chương trình mặc định in ô sáng là \code{\_} để các cột thẳng hàng và dễ đếm, kiểu để trống vẫn có trong \emph{Settings}. Ký tự của một ô lấy từ một bảng 8 ký tự theo ba bit thấp của ô. Bàn được in lại ở đầu mỗi lượt và sau mỗi bước của một chuỗi ăn.
 
 \begin{lstlisting}[style=screen,caption={Bàn cờ khi bắt đầu và lời nhắc nhập nước đi}]
-  r   r   r   r
-r   r   r   r
-  r   r   r   r
-0   0   0   0
-  0   0   0   0
-b   b   b   b
-  b   b   b   b
-b   b   b   b
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
 Black's turn.
 Enter starting square: 21
 Enter landing square: 17
@@ -56,18 +56,28 @@ Red's turn.
 Enter starting square: 9
 Enter landing square: 18
 Captured Black's piece.
-  0   0   0   0
-0   0   0   0
-  0   0   0   0
-0   0   B   0
-  0   r   0   0
-0   B   B   0
-  0   0   0   0
-0   0   0   0
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ B _ 0 _
+_ 0 _ r _ 0 _ 0
+0 _ B _ B _ 0 _
+_ 0 _ 0 _ 0 _ 0
+0 _ 0 _ 0 _ 0 _
 Chaining possible.
 Enter landing square:
 \end{lstlisting}
 
 \section{Kết thúc ván}
 
-Đầu mỗi lượt, nếu \code{gen\_legal} trả về 0 thì bên đang đi thua. Chương trình in lý do (hết quân, hoặc còn quân nhưng không đi được) rồi in tên người thắng. Trường hợp hết quân là yêu cầu bắt buộc; trường hợp bị chặn là phần mở rộng Q6, nhưng cả hai dùng chung một phép kiểm tra.
+Đầu mỗi lượt, nếu \code{gen\_legal} trả về 0 thì bên đang đi thua và chương trình in tên người thắng. Trường hợp hết quân là yêu cầu bắt buộc; trường hợp bị chặn là phần mở rộng Q6, nhưng cả hai dùng chung một phép kiểm tra.
+
+\section{Ván khởi động}
+
+\code{game\_run} nhận một tham số: bằng 1 khi \code{main} gọi nó lúc chương trình vừa mở, bằng 0 khi ván được mở từ menu. Với ván khởi động, chương trình nói đúng như các ví dụ trong đề:
+\begin{itemize}
+\item hỏi đủ ô xuất phát và ô đáp rồi mới kiểm tra, sai thì chỉ in \code{Not a valid move! Try again.} (nhãn \code{g\_ask\_plain});
+\item không in thêm dòng nào ngoài các dòng có trong đề;
+\item in \code{Black wins!} hoặc \code{Red wins!} rồi kết thúc chương trình.
+\end{itemize}
+Gõ \code{m} (hoặc \code{q}) thay cho số ô thì rời ván này và mở menu. Các ván mở từ menu dùng thông báo chi tiết ở chương~4. Nhờ tách như vậy, có thể nạp sẵn toàn bộ nước đi vào chương trình và so kết quả từng ký tự với một kết quả mẫu (mục~\ref{sec:games}).

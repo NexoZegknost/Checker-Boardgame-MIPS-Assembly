@@ -3,20 +3,20 @@
 Cờ đam (checkers / draughts) chạy trên cửa sổ Run I/O của MARS, viết hoàn toàn bằng hợp ngữ MIPS.
 Assignment môn Kiến trúc máy tính (CO2008) — HCMUT.
 
-Bản mặc định chơi đúng luật và đúng định dạng nhập/xuất trong đề. Mọi phần mở rộng đều bật/tắt trong menu **Settings**, nên có thể demo từng phần một.
+Chương trình mở lên là vào ván ngay, chơi đúng luật và in đúng như các ví dụ trong đề, có người thắng thì kết thúc. Gõ `m` thay cho số ô để mở menu; mọi phần mở rộng nằm trong menu và trong **Settings**, nên có thể demo từng phần một.
 
 ## Có gì trong game
 
 **Phần bắt buộc**
 
-- Bàn 8×8, in lại sau mỗi nước theo đúng mẫu của đề (`r b R B 0`).
+- Bàn 8×8, in lại sau mỗi nước theo mẫu của đề (`r b R B 0`, ô sáng in là `_`).
 - Nhập ô xuất phát và ô đáp theo số ô 1–32, kiểm tra hợp lệ, nhập sai thì hỏi lại.
 - Ăn quân, ăn chuỗi bắt buộc, phong vua (kể cả phong vua giữa chuỗi rồi ăn tiếp).
 - Thông báo người thắng khi một bên hết quân.
 
 **Mở rộng — tiện ích**
 
-- Bàn cờ có khung, mỗi ô tối hiện sẵn số ô.
+- Bàn cờ có khung, mỗi ô tối hiện sẵn số ô; hoặc để trống ô sáng thay cho `_`.
 - Xoay bàn về phía người đang đi; có thể xoay luôn cả cách đánh số ô.
 - Kiểu nhập thứ hai: chọn quân rồi chọn nước đi trong danh sách đánh số.
 - Thông báo lỗi nói rõ nước đi sai ở đâu.
@@ -32,6 +32,10 @@ Bản mặc định chơi đúng luật và đúng định dạng nhập/xuất 
 - Vua bay, quân thường ăn lùi / đi lùi, luật ăn nhiều quân nhất.
 - Bộ luật có sẵn: English, International, Brazilian, Russian; hoặc tự phối từng luật.
 - Chơi với máy, 3 mức (ngẫu nhiên, tìm kiếm sâu 2 lượt, sâu 4 lượt).
+
+**Công cụ đi kèm**
+
+- `scripts/gui.py`: giao diện Python (tkinter) xem lại từng nước của các ván trong `tests/games`, lấy bàn cờ từ `expected.txt` hoặc chạy thẳng chương trình trên MARS.
 
 ## Chạy trong MARS
 
@@ -49,9 +53,27 @@ curl -L -o tools/Mars.jar https://github.com/dpetersanderson/MARS/releases/downl
 cd src && java -jar ../tools/Mars.jar nc sm p main.asm
 ```
 
+Ba tham số `nc sm p` đều cần: `p` để MARS dịch mọi file trong `src/`, `sm` để chạy từ nhãn `main`, `nc` để bỏ dòng bản quyền.
+
 ## Cách chơi
 
-Menu chính:
+Mở chương trình là vào ván ngay theo luật của đề:
+
+```
+_ r _ r _ r _ r
+r _ r _ r _ r _
+_ r _ r _ r _ r
+0 _ 0 _ 0 _ 0 _
+_ 0 _ 0 _ 0 _ 0
+b _ b _ b _ b _
+_ b _ b _ b _ b
+b _ b _ b _ b _
+Black's turn.
+Enter starting square: 21
+Enter landing square: 17
+```
+
+Ở ván này chương trình nói đúng như đề: hỏi đủ hai ô rồi mới kiểm tra, sai thì chỉ in `Not a valid move! Try again.` Có người thắng thì chương trình dừng. Gõ `m` thay cho số ô để mở menu chính:
 
 ```
  1) New game
@@ -61,7 +83,7 @@ Menu chính:
  0) Quit
 ```
 
-Trong ván, tới lượt ai thì người đó gõ số ô xuất phát rồi số ô đáp. Thay cho số ô có thể gõ:
+Các ván mở từ menu dùng thông báo chi tiết hơn: ô xuất phát sai bị báo ngay kèm lý do, có thêm dòng báo phong vua và lý do thua. Trong ván, tới lượt ai thì người đó gõ số ô xuất phát rồi số ô đáp. Thay cho số ô có thể gõ:
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -70,7 +92,7 @@ Trong ván, tới lượt ai thì người đó gõ số ô xuất phát rồi s
 | `u` | đi lại nước vừa rồi |
 | `d` | cầu hòa, hoặc nhận lời cầu hòa của đối thủ |
 | `r` | chơi lại từ đầu |
-| `q` | bỏ ván, về menu |
+| `m` hoặc `q` | bỏ ván, về menu |
 
 Các bộ luật trong **Settings → Rules**:
 
@@ -101,8 +123,8 @@ src/settings.asm   tùy chọn và bộ luật
 src/editor.asm     xếp thế cờ
 src/ai.asm         máy chơi quân Đỏ
 src/include/       hằng số và macro dùng chung
-tests/             test hồi quy (.in / .out)
-scripts/           chạy test, đối chiếu với mô hình Python
+tests/             test hồi quy (.in / .out), tests/games: các ván trọn vẹn
+scripts/           chạy test, giao diện xem lại ván, đối chiếu với mô hình Python
 docs/              thiết kế, kế hoạch
 report/            báo cáo
 ```
@@ -112,11 +134,18 @@ Chi tiết thiết kế ở [`docs/design.md`](docs/design.md), kế hoạch the
 ## Test
 
 ```bash
-./scripts/run_tests.sh              # chạy hết
+./scripts/run_tests.sh                 # test hồi quy (tests/*.in, tests/*.out)
 ./scripts/run_tests.sh q7_draw_offer   # chạy một test
-UPDATE=1 ./scripts/run_tests.sh     # ghi lại kết quả mong đợi sau khi đổi giao diện
+UPDATE=1 ./scripts/run_tests.sh        # ghi lại kết quả mong đợi sau khi đổi giao diện
+python -m pytest tests -v              # các ván trọn vẹn trong tests/games
+python3 scripts/gui.py                 # xem lại các ván đó bằng giao diện
 ```
 
-Ngoài test viết tay, `scripts/fuzz/` có một mô hình luật chơi viết lại bằng Python (`ref.py`). `fuzz.py` cho mô hình chơi các ván ngẫu nhiên rồi so từng bàn cờ với những gì chương trình MIPS in ra; `fuzz_ai.py` kiểm tra mọi nước máy đi có hợp lệ không.
+Có hai loại test:
 
-Mỗi test là một cặp `tests/<tên>.in` (những gì người chơi gõ) và `tests/<tên>.out` (toàn bộ màn hình mong đợi). Tên test bắt đầu bằng mã yêu cầu trong roadmap (`m3_...`, `q5_...`, `a4_...`). GitHub Actions chạy bộ test này ở mỗi lần push.
+- `tests/<tên>.in` và `tests/<tên>.out`: một lần chạy (những gì người chơi gõ và toàn bộ màn hình mong đợi). Tên test bắt đầu bằng mã yêu cầu trong roadmap (`m3_...`, `q5_...`, `a4_...`). Các test này gõ `m` trước để vào menu.
+- `tests/games/test_xxx/input.txt` và `expected.txt`: một ván trọn vẹn với chương trình như lúc vừa mở, so từng ký tự. Kết quả chạy được ghi vào `output_mips.txt` cùng thư mục. Đây cũng là các ván mà `scripts/gui.py` hiển thị.
+
+`scripts/fuzz/` có một mô hình luật chơi viết lại bằng Python (`ref.py`). `fuzz.py` cho mô hình chơi các ván ngẫu nhiên rồi so từng bàn cờ với những gì chương trình MIPS in ra; `fuzz_ai.py` kiểm tra mọi nước máy đi có hợp lệ không.
+
+Các script tìm MARS theo thứ tự: biến môi trường `MARS_JAR`, rồi file `Mars*.jar` trong `tools/`, `src/` hoặc thư mục gốc. GitHub Actions chạy cả hai loại test ở mỗi lần push.

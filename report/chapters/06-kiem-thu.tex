@@ -2,9 +2,21 @@
 
 \section{Test hồi quy}
 
-MARS chạy được bằng dòng lệnh, nên mỗi test là một cặp file: \code{tests/<tên>.in} chứa những gì người chơi gõ, \code{tests/<tên>.out} chứa toàn bộ màn hình mong đợi. Script \code{scripts/run\_tests.sh} đưa từng file \code{.in} vào chương trình và so kết quả với file \code{.out} bằng \code{diff}. Bộ test hiện có 22 test (phụ lục~\ref{app:tests}), tên test mang mã yêu cầu tương ứng trong bảng~\ref{tab:yeu-cau}. GitHub Actions chạy lại toàn bộ ở mỗi lần đẩy mã lên.
+MARS chạy được bằng dòng lệnh, nên mỗi test là một cặp file: \code{tests/<tên>.in} chứa những gì người chơi gõ, \code{tests/<tên>.out} chứa toàn bộ màn hình mong đợi. Script \code{scripts/run\_tests.sh} đưa từng file \code{.in} vào chương trình và so kết quả với file \code{.out} bằng \code{diff}. Bộ test hiện có 22 test (phụ lục~\ref{app:tests}); vì chương trình mở lên là vào ván ngay, mỗi test gõ \code{m} trước để vào menu, tên test mang mã yêu cầu tương ứng trong bảng~\ref{tab:yeu-cau}. GitHub Actions chạy lại toàn bộ ở mỗi lần đẩy mã lên.
 
 Các ví dụ trong đề đều có test riêng: nước đi \code{21-17} và nước sai \code{21-13} (mục~2.2 của đề), chuỗi ăn \code{9x18} rồi ăn tiếp, và chuỗi \code{15x24 24x31 31x22 22x13} có phong vua giữa chừng (hình~8 của đề). Hai test sau dùng trình xếp thế cờ để dựng đúng thế cờ trong đề.
+
+\section{Các ván mẫu}\label{sec:games}
+
+Thư mục \code{tests/games} chứa 5 ván trọn vẹn, lấy từ bộ khung kiểm thử của Shiba Tutor. Mỗi ván gồm \code{input.txt} (mọi dòng người chơi gõ, kể cả vài nước sai) và \code{expected.txt} (toàn bộ màn hình mong đợi). File \code{tests/test\_games.py} chạy chương trình trên MARS với từng \code{input.txt} và so kết quả \emph{từng ký tự} với \code{expected.txt} (chạy bằng \code{python -m pytest tests}). Vì các ván này được soạn độc lập với mã nguồn của bài, việc khớp hoàn toàn cả 5 ván (hơn 1\,200 bàn cờ) là bằng chứng tốt cho phần luật chơi và định dạng đầu ra.
+
+Đi kèm là \code{scripts/gui.py}, một giao diện tkinter xem lại từng nước của các ván này trên bàn cờ vẽ bằng hình (hình~\ref{fig:gui}). Bàn cờ có thể lấy từ \code{expected.txt}, hoặc lấy từ chính đầu ra của chương trình khi chọn \emph{Chạy MARS}; khi đó giao diện cho biết đầu ra có khớp \code{expected.txt} hay không.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/gui.png}
+\caption{Giao diện xem lại ván, bàn cờ lấy từ đầu ra của chương trình}\label{fig:gui}
+\end{figure}
 
 \section{Đối chiếu với mô hình tham chiếu}
 

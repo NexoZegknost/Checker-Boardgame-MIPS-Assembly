@@ -10,6 +10,10 @@
 
 Chạy bằng dòng lệnh: \code{cd src \&\& java -jar Mars.jar nc sm p main.asm}.
 
+Chương trình mở lên là vào ván ngay theo luật của đề. Gõ \code{m} thay cho số ô để mở menu chính.
+
+Xem lại các ván mẫu bằng giao diện: \code{python3 scripts/gui.py} (cần Python có tkinter; chế độ \emph{Chạy MARS} cần thêm Java và file \code{Mars.jar} trong \code{tools/} hoặc \code{src/}).
+
 \section{Menu chính}
 
 \begin{lstlisting}[style=screen]
@@ -28,7 +32,7 @@ Trong \emph{Settings}, gõ số của một dòng để chuyển tùy chọn đ�
 \toprule
 Dòng & Các giá trị \\
 \midrule
-Board style & kiểu đề bài; có khung và số ô \\
+Board style & ô sáng là \code{\_}; có khung và số ô; ô sáng để trống \\
 Point of view & Đen luôn ở dưới; xoay bàn theo người đi; xoay cả bàn lẫn số ô \\
 Move entry & gõ ô xuất phát và ô đáp; chọn từ danh sách \\
 Rules & assignment, English, International, Brazilian, Russian, custom \\
@@ -53,7 +57,7 @@ Lệnh & Tác dụng \\
 \code{u} & đi lại nước vừa rồi \\
 \code{d} & cầu hòa, hoặc nhận lời cầu hòa của đối thủ \\
 \code{r} & chơi lại từ đầu \\
-\code{q} & bỏ ván, về menu \\
+\code{m}, \code{q} & bỏ ván, mở menu \\
 \bottomrule
 \end{tabular}
 \end{table}
