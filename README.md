@@ -129,7 +129,7 @@ docs/              thiết kế, kế hoạch
 report/            báo cáo
 ```
 
-Chi tiết thiết kế ở [`docs/design.md`](docs/design.md), kế hoạch theo milestone ở [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Hướng dẫn sử dụng đầy đủ ở [`docs/huong-dan-su-dung.md`](docs/huong-dan-su-dung.md). Chi tiết thiết kế ở [`docs/design.md`](docs/design.md), kế hoạch theo milestone ở [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Test
 
