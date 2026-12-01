@@ -24,3 +24,12 @@ jobs:
 
       - name: Chạy test hồi quy
         run: ./scripts/run_tests.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Chạy các ván mẫu
+        run: |
+          pip install pytest
+          python -m pytest tests -v

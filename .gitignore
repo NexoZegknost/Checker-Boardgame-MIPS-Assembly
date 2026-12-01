@@ -4,26 +4,29 @@ tools/
 
 # Kết quả test
 tests/*.diff
+tests/*.err
+tests/games/*/output_*.txt
+scripts/fuzz/fail_*.in
+__pycache__/
+.pytest_cache/
 
-# LaTeX build
+# Báo cáo: file sinh ra khi biên dịch
+report/build/
 report/**/*.aux
 report/**/*.log
 report/**/*.out
 report/**/*.toc
+report/**/*.lof
+report/**/*.lol
+report/**/*.lot
+report/**/*.xdv
 report/**/*.synctex.gz
 report/**/*.fdb_latexmk
 report/**/*.fls
+report/missfont.log
 
 # Hệ điều hành / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-tests/*.err
-scripts/fuzz/fail_*.in
-__pycache__/
-report/**/*.lof
-report/**/*.lol
-report/**/*.lot
-report/**/*.xdv
-report/missfont.log
