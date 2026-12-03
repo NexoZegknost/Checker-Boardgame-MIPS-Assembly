@@ -26,7 +26,7 @@ undo_stack:     .space 34400            # UNDO_MAX * STATE_BYTES
 # a0 = packed move that was just played, a1 = colour that played it
 log_add:
         lw      $t0, log_len
-        bge     $t0, LOG_MAX, la_done   # very long game, stop recording
+        bge     $t0, LOG_MAX, la_done
         la      $t1, idx_to_sq
         andi    $t2, $a0, 0xff
         add     $t2, $t1, $t2
@@ -70,8 +70,8 @@ log_print:
 lp_start:
         print_str(msg_log_head)
         la      $s0, log_buf
-        li      $s2, 0                  # colour of the previous entry
-        li      $s3, 0                  # turn counter
+        li      $s2, 0
+        li      $s3, 0
 lp_entry:
         lw      $t0, 0($s0)
         srl     $t1, $t0, 24
@@ -91,7 +91,7 @@ lp_num_out:
         move    $a0, $s2
         jal     print_side
         bne     $s2, RED, lp_same_turn
-        print_str(str_pad)              # line Red up with Black
+        print_str(str_pad)
 lp_same_turn:
         print_chr(' ')
         lw      $t0, 0($s0)
@@ -136,7 +136,6 @@ undo_mark:
         lw      $t0, undo_count
         blt     $t0, UNDO_MAX, um_store
 
-        # full: drop the oldest one
         la      $t1, undo_stack
         addi    $t2, $t1, STATE_BYTES
         li      $t3, UNDO_MAX

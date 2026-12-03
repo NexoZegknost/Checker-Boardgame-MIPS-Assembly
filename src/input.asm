@@ -55,7 +55,6 @@ parse_line:
         jal     is_digit
         bnez    $v0, pl_number
 
-        # letters only, both cases
         ori     $t2, $t1, 0x20
         blt     $t2, 'a', pl_bad
         bgt     $t2, 'z', pl_bad
@@ -96,8 +95,6 @@ pl_bad:
 pl_ret:
         pop     ($ra)
         jr      $ra
-
-# helpers: $t0 walks the line, $t8/$t9 are left alone
 
 skip_blanks:
         lbu     $t1, 0($t0)

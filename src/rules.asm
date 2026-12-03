@@ -21,20 +21,19 @@ apply_step:
         sw      $s2, 4($sp)
         sw      $s3, 0($sp)
 
-        andi    $t0, $a0, 0xff          # from
+        andi    $t0, $a0, 0xff
         srl     $s0, $a0, 8
-        andi    $s0, $s0, 0xff          # to
+        andi    $s0, $s0, 0xff
         srl     $s1, $a0, 16
-        andi    $s1, $s1, 0xff          # jumped cell or 0
+        andi    $s1, $s1, 0xff
         li      $s2, 0
         lw      $s3, rule_flags
 
         la      $t2, board
         add     $t3, $t2, $t0
-        lbu     $t4, 0($t3)             # the moving piece
+        lbu     $t4, 0($t3)
         sb      $zero, 0($t3)
 
-        # the draw counter restarts on a capture or when a man moves
         andi    $t5, $t4, KING
         beqz    $t5, as_progress
         bnez    $s1, as_progress
@@ -46,7 +45,7 @@ as_progress:
         sw      $zero, quiet_plies
 as_moved:
         beqz    $s1, as_promote
-        # the jumped piece goes at once, or stays as a ghost until the turn ends
+        # The jumped piece is removed now, or stays as a ghost until the turn ends
         add     $t3, $t2, $s1
         li      $t5, 0
         andi    $t6, $s3, RULE_REMOVE_LATE
@@ -66,7 +65,6 @@ as_count:
         sw      $t6, 0($t5)
 
 as_promote:
-        # in the middle of a capture some rule sets wait with the crown
         beqz    $s1, as_try_crown
         andi    $t5, $s3, RULE_CROWN_LATE
         bnez    $t5, as_place
@@ -82,7 +80,7 @@ as_place:
         add     $t3, $t2, $s0
         sb      $t4, 0($t3)
 
-        # a fresh king keeps jumping too, so this comes after the crowning
+        # A newly crowned king may keep jumping, so this check follows the crowning
         beqz    $s1, as_end_turn
         move    $a0, $s0
         la      $a1, scratch_moves
@@ -93,7 +91,6 @@ as_place:
         j       as_ret
 
 as_end_turn:
-        # a man whose capture stops on the last row is crowned now
         la      $t2, board
         add     $t3, $t2, $s0
         lbu     $t4, 0($t3)

@@ -69,7 +69,6 @@ game_run:
         sw      $a0, plain_io
         sw      $zero, game_result
 
-        # the caller has set up the board; keep a copy for "start over"
         la      $a0, start_state
         jal     state_save
 g_new:
@@ -83,7 +82,6 @@ g_turn:
         jal     gen_legal
         bnez    $v0, g_check_draw
 
-        # no legal move: the side to move has lost
         lw      $s0, turn
         lw      $t0, plain_io
         bnez    $t0, g_winner
@@ -116,7 +114,6 @@ g_announce:
         jal     print_side
         print_str(msg_turn)
 
-        # remind the player of a draw offer made by the other side
         lw      $t0, opt_opponent
         bnez    $t0, g_input
         lw      $t0, draw_offer
@@ -146,7 +143,6 @@ g_input:
         j       g_play
 
 g_human:
-        # depends on the entry mode and on whether a chain is open
         lw      $t0, chain_piece
         lw      $t1, opt_input
         bnez    $t1, g_input_list
@@ -189,12 +185,12 @@ g_ask:
         jal     explain_landing
         j       g_ask
 
-# the assignment's way: read both squares, then check
+# Assignment mode: read both squares, then validate
 g_ask_plain:
         la      $a0, msg_ask_start
         jal     prompt_line
         beq     $v0, P_CMD, g_command
-        move    $s3, $v1                # 0 if the line was not a number
+        move    $s3, $v1
         la      $a0, msg_ask_land
         jal     prompt_line
         beq     $v0, P_CMD, g_command
@@ -225,7 +221,7 @@ g_chain_plain:
         j       g_chain_plain
 
 g_play:
-        lw      $s0, turn               # who is moving, apply_step may pass the turn
+        lw      $s0, turn
         move    $s2, $v0
         move    $a0, $s2
         jal     apply_step
@@ -250,14 +246,12 @@ g_played:
 g_next:
         andi    $t0, $s1, STEP_CHAIN
         bnez    $t0, g_chain
-        # turn over: only the mover's own draw offer stays on the table
         lw      $t0, draw_offer
         and     $t0, $t0, $s0
         sw      $t0, draw_offer
         j       g_turn
 g_chain:
 
-        # the piece has to keep jumping, only the landing square is asked
         jal     display_board
         print_str(msg_chain)
         jal     gen_legal
@@ -299,7 +293,6 @@ g_log:
         jal     log_print
         j       g_input
 g_undo:
-        # 1 = just the open chain, 2 = last move, 3 = also the computer's reply
         li      $a0, 1
         lw      $t0, chain_piece
         bnez    $t0, g_undo_go
@@ -372,7 +365,7 @@ g_leave:
         addi    $sp, $sp, 24
         jr      $ra
 
-# list entry: first the piece, then one of its moves by number
+# List mode: pick a piece, then one of its moves by number
 g_pick:
         jal     list_movable
         la      $a0, msg_pick
@@ -388,7 +381,7 @@ g_list:
         jal     list_moves
         move    $s3, $v0
         lw      $t0, chain_piece
-        bnez    $t0, g_list_ask         # no way back while a chain is open
+        bnez    $t0, g_list_ask
         print_str(msg_other)
 g_list_ask:
         la      $a0, msg_choice

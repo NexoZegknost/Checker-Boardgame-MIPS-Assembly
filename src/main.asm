@@ -35,7 +35,7 @@ main:
         jal     board_reset
         li      $a0, 1
         jal     game_run
-        bnez    $v0, quit_now           # the game was played out, stop like the handout does
+        bnez    $v0, quit_now
         print_str(msg_title)
 menu:
         print_str(msg_menu)

@@ -20,13 +20,13 @@ jump_score:     .space 1024
 gen_simple:
         la      $t0, board
         add     $t1, $t0, $a0
-        lbu     $t2, 0($t1)             # the piece
+        lbu     $t2, 0($t1)
         la      $t3, dirs
         lw      $t8, rule_flags
         li      $v0, 0
-        li      $t4, 0                  # direction 0..3
+        li      $t4, 0
 gs_loop:
-        # men only walk forward: up for Black (dirs 0,1), down for Red (2,3)
+        # Men move forward only: up for Black (dirs 0,1), down for Red (2,3)
         andi    $t5, $t2, KING
         bnez    $t5, gs_try
         andi    $t5, $t8, RULE_MOVE_BACK
@@ -49,7 +49,7 @@ gs_slide:
         sw      $t7, 0($a1)
         addi    $a1, $a1, 4
         addi    $v0, $v0, 1
-        # only a flying king goes on past the first square
+        # Only a flying king continues past the first square
         andi    $t7, $t2, KING
         beqz    $t7, gs_next
         andi    $t7, $t8, RULE_FLYING
@@ -68,10 +68,10 @@ gen_captures:
         add     $t1, $t0, $a0
         lbu     $t2, 0($t1)
         andi    $t8, $t2, COLOR_MASK
-        xori    $t8, $t8, COLOR_MASK    # the colour we can jump over
+        xori    $t8, $t8, COLOR_MASK
         la      $t3, dirs
         lw      $v1, rule_flags
-        li      $a2, 0                  # 1 = this piece is a flying king
+        li      $a2, 0
         andi    $t1, $t2, KING
         beqz    $t1, gc_start
         andi    $t1, $v1, RULE_FLYING
@@ -92,10 +92,9 @@ gc_try:
         sll     $t5, $t4, 2
         add     $t5, $t3, $t5
         lw      $t5, 0($t5)
-        add     $t6, $a0, $t5           # square being jumped
+        add     $t6, $a0, $t5
         beqz    $a2, gc_victim
 gc_approach:
-        # a flying king may start its jump from further away
         add     $t7, $t0, $t6
         lbu     $t7, 0($t7)
         bnez    $t7, gc_victim
@@ -106,9 +105,9 @@ gc_victim:
         lbu     $t7, 0($t7)
         and     $t1, $t7, $t8
         beqz    $t1, gc_next
-        andi    $t1, $t7, GHOST         # already jumped this turn
+        andi    $t1, $t7, GHOST
         bnez    $t1, gc_next
-        add     $t9, $t6, $t5           # landing square
+        add     $t9, $t6, $t5
 gc_land:
         add     $t7, $t0, $t9
         lbu     $t7, 0($t7)
@@ -120,7 +119,6 @@ gc_land:
         sw      $t7, 0($a1)
         addi    $a1, $a1, 4
         addi    $v0, $v0, 1
-        # and it may land on any free square behind the piece
         beqz    $a2, gc_next
         add     $t9, $t9, $t5
         j       gc_land
@@ -139,7 +137,7 @@ gen_legal:
         sw      $s1, 4($sp)
         sw      $s2, 0($sp)
 
-        la      $s0, legal_buf          # next free slot
+        la      $s0, legal_buf
         lw      $a0, chain_piece
         beqz    $a0, gl_all
         move    $a1, $s0
@@ -149,7 +147,7 @@ gen_legal:
         j       gl_done
 
 gl_all:
-        li      $s2, 0                  # first pass jumps, second pass plain moves
+        li      $s2, 0
 gl_pass:
         li      $s1, 1
 gl_square:
@@ -185,7 +183,6 @@ gl_next:
         sll     $t0, $v0, 2
         la      $s0, legal_buf
         add     $s0, $s0, $t0
-        # with mandatory capture the plain moves only count when nothing can jump
         lw      $t0, rule_flags
         andi    $t0, $t0, RULE_MUST_CAPTURE
         beqz    $t0, gl_pass
@@ -223,7 +220,7 @@ fj_keep_all:
         move    $v0, $s0
         j       fj_ret
 
-        # longest capture rule: keep the jumps that start the longest chain
+        # Longest-capture rule: keep the jumps that start the longest chain
 fj_longest:
         li      $s1, 0
         li      $s3, 0
@@ -240,7 +237,7 @@ fj_score_next:
         blt     $s1, $s0, fj_score
 
         li      $s1, 0
-        li      $s2, 0                  # kept so far
+        li      $s2, 0
 fj_pack:
         sll     $t0, $s1, 2
         lw      $t1, jump_score($t0)
@@ -255,7 +252,7 @@ fj_pack_next:
         move    $v0, $s2
         j       fj_ret
 
-        # Russian rule: a king must land where it can keep jumping, if it can
+        # Russian rule: a king must land where it can keep jumping, if such a square exists
 fj_landing:
         li      $s1, 0
 fj_cont:
@@ -267,14 +264,13 @@ fj_cont:
         addi    $s1, $s1, 1
         blt     $s1, $s0, fj_cont
 
-        # bit 1 = keep: it continues, or no other landing square does
         li      $s1, 0
 fj_mark:
         sll     $t0, $s1, 2
         lw      $t1, jump_score($t0)
         bnez    $t1, fj_mark_keep
         lw      $t2, legal_buf($t0)
-        li      $t3, 0x00ff00ff         # same piece jumping over the same victim
+        li      $t3, 0x00ff00ff         # mask: same piece, same victim
         and     $t2, $t2, $t3
         li      $t4, 0
 fj_rival:
@@ -284,7 +280,7 @@ fj_rival:
         bne     $t6, $t2, fj_rival_next
         lw      $t6, jump_score($t5)
         andi    $t6, $t6, 1
-        bnez    $t6, fj_mark_next       # a better landing square exists
+        bnez    $t6, fj_mark_next
 fj_rival_next:
         addi    $t4, $t4, 1
         blt     $t4, $s0, fj_rival
@@ -330,7 +326,7 @@ chain_len:
         jal     snap_push
         move    $a0, $s2
         jal     apply_step
-        li      $s0, 0                  # best follow-up so far
+        li      $s0, 0
         andi    $t0, $v0, STEP_CHAIN
         beqz    $t0, cl_done
         lw      $a0, chain_piece

@@ -20,7 +20,7 @@ opt_opponent:   .word 0         # 0 = second player, 1-3 = computer plays Red (e
 # The single rules. A preset is just a row of values for these, in this order.
 rule_vars:
 rule_board:     .word 0         # 0 = 8x8, 1 = 10x10 with 15 men, 2 = 10x10 with 20 men
-# from here on the order is the order of the RULE_ bits
+# From here on, the order matches the RULE_ bits
 rule_must:      .word 0
 rule_longest:   .word 0
 rule_flying:    .word 0
@@ -101,7 +101,7 @@ remove_names:   .word remove_now, remove_late
 board_names:    .word board_8, board_10_15, board_10_20
 onoff_names:    .word str_off, str_on
 
-# one row per option: label, variable, how many values, names of the values
+# One row per option: label, variable, value count, value names
 options:        .word lbl_view,  opt_view,  3, view_names
                 .word lbl_persp, opt_persp, 3, persp_names
                 .word lbl_input, opt_input, 2, input_names
@@ -119,7 +119,7 @@ custom_rows:    .word lbl_board, rule_board, 3, board_names
                 .word lbl_remove,    rule_remove,    2, remove_names
 custom_end:
 
-# for run_menu: title, rows, end of rows, footer, highest valid choice
+# run_menu descriptor: title, rows, end of rows, footer, highest valid choice
 settings_desc:  .word msg_settings, options, options_end, msg_settings_f, CUSTOM_ROW
 custom_desc:    .word msg_custom, custom_rows, custom_end, msg_custom_f, 8
 
@@ -139,7 +139,6 @@ sm_custom:
         la      $a0, custom_desc
         jal     run_menu
         beqz    $v0, sm_again
-        # no longer one of the presets
         li      $t0, CUSTOM_SET
         sw      $t0, opt_rules
         jal     rules_commit
@@ -171,7 +170,7 @@ rm_line:
         li      $v0, SYS_PRINT_STR
         syscall
         lw      $t0, 4($s0)
-        lw      $t0, 0($t0)             # current value
+        lw      $t0, 0($t0)
         lw      $t1, 12($s0)
         sll     $t0, $t0, 2
         add     $t1, $t1, $t0
@@ -193,9 +192,8 @@ rm_line:
         lw      $t0, 16($s2)
         bgt     $v0, $t0, rm_show
         beqz    $v0, rm_done
-        bge     $v0, $s1, rm_done       # not an option line, the caller deals with it
+        bge     $v0, $s1, rm_done
 
-        # step the chosen option to its next value, wrapping around
         addi    $t0, $v0, -1
         sll     $t0, $t0, 4
         lw      $t1, 4($s2)
@@ -239,7 +237,7 @@ lp_done:
         pop     ($ra)
         jr      $ra
 
-# single rules -> rule_flags, board_n, men_rows
+# Folds the single rules into rule_flags, board_n and men_rows.
 rules_commit:
         li      $t0, 8
         li      $t1, 3
@@ -252,12 +250,11 @@ rc_board:
         sw      $t0, board_n
         sw      $t1, men_rows
 
-        # "longest capture first" makes no sense unless capturing is mandatory
+        # Longest capture only applies when capturing is mandatory
         lw      $t0, rule_longest
         beqz    $t0, rc_pack
         sw      $t0, rule_must
 rc_pack:
-        # one bit per rule, in the order they are stored
         la      $t1, rule_must
         li      $t0, 0
         li      $t2, 1

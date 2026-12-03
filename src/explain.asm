@@ -104,7 +104,7 @@ es_stuck:
         print_str(msg_not_valid)
         jal     capture_forced
         beqz    $v0, es_blocked
-        # it may well be able to jump, just not in a way the rules accept
+        # The piece may be able to jump, but not in a way the rules accept
         move    $a0, $s1
         la      $a1, own_jumps
         jal     gen_captures
@@ -147,14 +147,14 @@ explain_landing:
         sw      $s2, 8($sp)
         sw      $s3, 4($sp)
         sw      $s4, 0($sp)
-        move    $s0, $a0                # from cell
-        move    $s1, $a1                # typed number
+        move    $s0, $a0
+        move    $s1, $a1
 
         print_str(msg_not_valid)
         bne     $a2, P_NUM, el_number
         move    $a0, $s1
         jal     cell_of_sq
-        move    $s2, $v0                # landing cell
+        move    $s2, $v0
         beqz    $s2, el_range
 
         la      $t0, board
@@ -162,7 +162,6 @@ explain_landing:
         lbu     $t0, 0($t0)
         bnez    $t0, el_occupied
 
-        # row and column distance between the two cells
         lw      $t0, board_w
         div     $s0, $t0
         mflo    $t1
@@ -170,7 +169,7 @@ explain_landing:
         div     $s2, $t0
         mflo    $t3
         mfhi    $t4
-        sub     $s3, $t3, $t1           # rows, negative = towards Red's side
+        sub     $s3, $t3, $t1
         sub     $t5, $t4, $t2
         abs     $s4, $s3
         abs     $t5, $t5
@@ -178,7 +177,7 @@ explain_landing:
 
         la      $t0, board
         add     $t0, $t0, $s0
-        lbu     $t6, 0($t0)             # the piece that should move
+        lbu     $t6, 0($t0)
         lw      $t7, rule_flags
         andi    $t0, $t6, KING
         beqz    $t0, el_man
@@ -186,12 +185,10 @@ explain_landing:
         bnez    $t0, el_flying
         j       el_distance
 el_man:
-        # a black man goes up the board (rows decrease), a red one down
         andi    $t0, $t6, BLACK
         slt     $t1, $s3, $zero
         xor     $t0, $t0, $t1
         beqz    $t0, el_distance
-        # going backwards is only fine where the rules allow it
         li      $t0, RULE_MOVE_BACK
         beq     $s4, 1, el_back_rule
         li      $t0, RULE_JUMP_BACK
@@ -204,7 +201,6 @@ el_distance:
         beq     $s4, 1, el_step
         bgt     $s4, 2, el_far
 
-        # two rows away: look at the square in between
         add     $t0, $s0, $s2
         srl     $t0, $t0, 1
         la      $t1, board
@@ -219,12 +215,11 @@ el_distance:
         j       el_other_jump
 
 el_flying:
-        # walk from the king to the landing square and see what is in between
         sub     $t0, $s2, $s0
         div     $t0, $s4
-        mflo    $t0                     # one diagonal step
+        mflo    $t0
         add     $t1, $s0, $t0
-        li      $t3, 0                  # enemy pieces on the way
+        li      $t3, 0
 el_walk:
         beq     $t1, $s2, el_walked
         la      $t4, board
@@ -243,7 +238,7 @@ el_walk_next:
 el_walked:
         beqz    $t3, el_step
         bgt     $t3, 1, el_two
-        # a real jump, so one of the capture rules must be against it
+        # A genuine jump, so one of the capture rules must forbid it
 
 el_other_jump:
         lw      $t0, rule_flags

@@ -29,7 +29,6 @@ editor_run:
         jal     board_clear
         print_str(msg_intro)
 ed_show:
-        # always drawn from Black's side so the numbers match what is typed
         sw      $zero, view_flip
         sw      $zero, num_flip
         jal     display_board
@@ -46,9 +45,9 @@ ed_ask:
         beq     $s0, 'b', ed_place
         li      $s1, RED
         beq     $s0, 'r', ed_place
-        li      $s1, 5                  # BLACK | KING
+        li      $s1, 5
         beq     $s0, 'B', ed_place
-        li      $s1, 6                  # RED | KING
+        li      $s1, 6
         beq     $s0, 'R', ed_place
         li      $s1, EMPTY
         ori     $s0, $s0, 0x20
@@ -75,7 +74,7 @@ ed_place:
         print_chr('\n')
         j       ed_ask
 ed_square_ok:
-        # a man on the row where it would be crowned makes no sense
+        # A man cannot stand on its crowning row
         lw      $t0, board_w
         bne     $s1, BLACK, ed_red_man
         sll     $t0, $t0, 1
@@ -122,8 +121,8 @@ ed_leave:
 
 # Recounts both sides after the board was edited by hand.
 count_pieces:
-        li      $t0, 0                  # black
-        li      $t1, 0                  # red
+        li      $t0, 0
+        li      $t1, 0
         lw      $t2, num_squares
         la      $t3, sq_to_idx
         la      $t4, board

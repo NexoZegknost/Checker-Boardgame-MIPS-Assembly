@@ -48,7 +48,7 @@ ac_done:
 # v0 = 1 if the computer takes a draw offer (only when it stands worse)
 ai_accepts_draw:
         push    ($ra)
-        jal     evaluate                # from the point of view of the side to move
+        jal     evaluate
         lw      $t0, turn
         beq     $t0, BLACK, ad_black
         neg     $v0, $v0
@@ -80,7 +80,7 @@ search:
         jal     gen_legal
         move    $s3, $v0
         bnez    $s3, se_alive
-        # no move: lost, later is less bad
+        # No moves: a loss, and a later loss scores higher
         li      $v0, -LOST
         sub     $v0, $v0, $s0
         j       se_ret
@@ -90,7 +90,7 @@ se_alive:
         j       se_ret
 
 se_expand:
-        # the move list is global, keep our own copy on the stack
+        # legal_buf is global, so each ply keeps its own copy on the stack
         sll     $t0, $s3, 2
         sub     $sp, $sp, $t0
         move    $s4, $sp
@@ -105,8 +105,8 @@ se_copy:
         addi    $t3, $t3, -1
         bgtz    $t3, se_copy
 
-        li      $s5, -INFINITY          # best value so far
-        lw      $s6, 0($s4)             # and the move that gives it
+        li      $s5, -INFINITY
+        lw      $s6, 0($s4)
         lw      $s7, turn
 se_loop:
         jal     snap_push
@@ -126,14 +126,14 @@ se_reply:
         jal     search
         neg     $v0, $v0
 se_scored:
-        jal     snap_pop                # leaves v0 alone
+        jal     snap_pop
 
         ble     $v0, $s5, se_next
         move    $s5, $v0
         lw      $s6, 0($s4)
         ble     $v0, $s1, se_next
         move    $s1, $v0
-        bge     $s1, $s2, se_best       # the opponent will not allow this line
+        bge     $s1, $s2, se_best
 se_next:
         addi    $s4, $s4, 4
         addi    $s3, $s3, -1
@@ -172,10 +172,10 @@ ev_start:
 ev_loop:
         la      $t1, sq_to_idx
         add     $t1, $t1, $t0
-        lbu     $t1, 0($t1)             # cell
+        lbu     $t1, 0($t1)
         la      $t2, board
         add     $t2, $t2, $t1
-        lbu     $t2, 0($t2)             # piece
+        lbu     $t2, 0($t2)
         beqz    $t2, ev_next
         andi    $t3, $t2, GHOST
         bnez    $t3, ev_next
@@ -183,7 +183,6 @@ ev_loop:
         move    $t4, $t8
         andi    $t3, $t2, KING
         bnez    $t3, ev_add
-        # rows walked so far: Black starts at the bottom, Red at the top
         div     $t1, $t7
         mflo    $t3
         addi    $t3, $t3, -1

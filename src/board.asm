@@ -12,7 +12,6 @@
 .globl state_save, state_load, snap_push, snap_pop
 
 .data
-# everything up to state_end is one position (see STATE_WORDS)
                 .align 2
 state:
 board:          .space MAX_CELLS
@@ -30,19 +29,17 @@ board_w:        .word 10
 men_rows:       .word 3
 num_squares:    .word 32
 
-# up-left, up-right, down-left, down-right (filled in by board_clear)
+# Diagonal offsets: up-left, up-right, down-left, down-right (set by board_clear)
 dirs:           .word -11, -9, 9, 11
 
-# checkers notation <-> cell index, square numbers start at 1
+# Lookup tables between square numbers (from 1) and cell indexes
 sq_to_idx:      .space 52
 idx_to_sq:      .space MAX_CELLS
 
-# positions parked while a move is tried out
                 .align 2
 snap_top:       .word snap_stack
 snap_stack:     .space 16512            # 96 * STATE_BYTES
 
-# set at the start of every turn from the point-of-view option
                 .align 2
 view_flip:      .word 0                 # draw the board with Red at the bottom
 num_flip:       .word 0                 # square numbers are counted from Red's side
@@ -52,7 +49,7 @@ num_flip:       .word 0                 # square numbers are counted from Red's 
 # Empty board for the current board_n, also rebuilds the lookup tables.
 board_clear:
         lw      $t0, board_n
-        addi    $t1, $t0, 2             # w
+        addi    $t1, $t0, 2
         sw      $t1, board_w
         mul     $t2, $t0, $t0
         srl     $t2, $t2, 1
@@ -80,10 +77,10 @@ bc_wall:
         addi    $t5, $t5, 1
         blt     $t5, MAX_CELLS, bc_wall
 
-        li      $t5, 0                  # row
-        li      $t8, 1                  # next square number
+        li      $t5, 0
+        li      $t8, 1
 bc_row:
-        li      $t6, 0                  # col
+        li      $t6, 0
 bc_col:
         addi    $t7, $t5, 1
         mul     $t7, $t7, $t1
@@ -92,7 +89,6 @@ bc_col:
         add     $t9, $t3, $t7
         sb      $zero, 0($t9)
 
-        # only the dark squares (row + col odd) get a number
         add     $t9, $t5, $t6
         andi    $t9, $t9, 1
         beqz    $t9, bc_next
@@ -126,7 +122,7 @@ board_reset:
         lw      $t0, men_rows
         lw      $t1, board_n
         srl     $t1, $t1, 1
-        mul     $t0, $t0, $t1           # men per side
+        mul     $t0, $t0, $t1
         lw      $t2, num_squares
         la      $t3, sq_to_idx
         la      $t4, board
@@ -163,7 +159,7 @@ cell_of_sq:
         bgt     $a0, $t0, cs_done
         lw      $t1, num_flip
         beqz    $t1, cs_lookup
-        sub     $a0, $t0, $a0           # turning the board maps k to total + 1 - k
+        sub     $a0, $t0, $a0           # k becomes total + 1 - k when the board is turned
         addi    $a0, $a0, 1
 cs_lookup:
         la      $t0, sq_to_idx
@@ -192,7 +188,7 @@ set_perspective:
         sw      $zero, num_flip
         lw      $t0, turn
         bne     $t0, RED, sp_done
-        lw      $t0, opt_opponent       # nobody sits on Red's side then
+        lw      $t0, opt_opponent
         bnez    $t0, sp_done
         lw      $t0, opt_persp
         beqz    $t0, sp_done
@@ -229,7 +225,7 @@ sl_loop:
         bgtz    $t1, sl_loop
         jr      $ra
 
-# try a move and take it back: snap_push before, snap_pop after
+# Trial moves: snap_push before, snap_pop after
 snap_push:
         lw      $a0, snap_top
         addi    $t0, $a0, STATE_BYTES
