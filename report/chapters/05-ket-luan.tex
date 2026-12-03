@@ -1,0 +1,22 @@
+\chapter{Kết luận}\label{chap:ket-luan}
+
+\section{Kết quả đạt được}
+
+Chương trình hoàn thành đủ phần bắt buộc của đề. Ván chạy ngay khi mở chương trình, in bàn cờ mỗi lượt theo đúng mẫu, nhắc và kiểm tra nước đi bằng đúng các câu trong đề, xử lý ăn chuỗi bắt buộc, phong vua giữa chuỗi rồi ăn lùi tiếp như hình~8, và báo người thắng khi một bên hết quân hoặc hết nước đi. Các ví dụ trong đề, từ nước \code{21-17}, nước sai \code{21-13}, chuỗi \code{9x18} đến chuỗi \code{15x24 24x31 31x22 22x13}, đều cho ra màn hình giống đề.
+
+Phần mở rộng làm đủ 8 gợi ý tiện ích và 3 gợi ý về luật của đề, mỗi gợi ý đều làm rộng hơn câu chữ của đề. Ngoài ra bài làm còn có thêm:
+\begin{itemize}
+  \item biên bản ván đấu, đi lại nhiều nước và hòa sau 40 nước không ăn quân, không đi quân thường;
+  \item trình xếp thế cờ để dựng một thế bất kỳ rồi chơi tiếp;
+  \item bốn bộ luật hoàn chỉnh (English, International, Brazilian, Russian) và bộ luật tùy chỉnh ghép từ từng bit;
+  \item bàn cờ 10$\times$10, vua bay, quân bị ăn chỉ bị bỏ khỏi bàn sau khi chuỗi kết thúc, và luật ăn nhiều quân nhất;
+  \item đối thủ máy với ba mức độ.
+\end{itemize}
+
+Những tính năng trên có được nhờ vài quyết định thiết kế ở giai đoạn đầu:
+\begin{itemize}
+  \item \textbf{Mảng bàn cờ có viền.} Kiểm tra ra ngoài bàn chỉ còn một phép so sánh, và cùng một đoạn mã chạy cho cả bàn 8$\times$8 lẫn 10$\times$10.
+  \item \textbf{Một danh sách nước hợp lệ dùng chung.} \code{gen\_legal} là nơi duy nhất biết luật. Kiểm tra nước đi, ăn chuỗi, phát hiện hết nước, kiểu nhập chọn từ danh sách và máy chơi đều chỉ tra \code{legal\_buf}, nên thêm một luật mới không phải sửa những phần đó.
+  \item \textbf{Luật là các bit.} Mỗi điểm khác nhau giữa các biến thể là một bit trong \code{rule\_flags}, nên các luật ghép với nhau tùy ý.
+  \item \textbf{Thế cờ là một khối nhớ liền.} Lưu và nạp thế cờ chỉ là chép một vùng nhớ, nhờ đó có chơi lại, đi lại, đệ quy tìm chuỗi dài nhất và tìm kiếm của máy.
+\end{itemize}

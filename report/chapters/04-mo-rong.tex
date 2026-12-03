@@ -1,60 +1,85 @@
 \chapter{Phần mở rộng}\label{chap:mo-rong}
 
-Các phần mở rộng đều tắt ở ván mặc định, nên định dạng nhập xuất của đề không đổi. Mỗi mục dưới đây nói ngắn gọn vì sao làm phần đó và làm bằng cách nào.
+Theo mục 3 của đề, bản tối thiểu được tối đa 9/10 điểm. Phần điểm còn lại tùy vào độ khó của các tính năng thêm vào và mức độ làm trọn của chúng. Đề đưa ra 8 gợi ý tiện ích và 3 gợi ý về luật, gợi ý nào cũng chỉ là một câu. Bài làm có đủ các gợi ý đó, và ở mỗi gợi ý đều làm rộng hơn câu chữ của đề. Ngoài ra bài làm tự đề xuất thêm 6 tiện ích, 4 bộ luật hoàn chỉnh và một đối thủ máy có tìm kiếm (bảng~\ref{tab:tongquan}).
+
+Mọi phần mở rộng đều tắt trong ván chạy ngay khi mở chương trình, nên ván đó in đúng từng câu như ví dụ của đề. Gõ \code{m} thay cho số ô sẽ mở menu, từ đó bật từng phần riêng.
+
+\begin{table}[ht]
+\centering\small
+\caption{Gợi ý của đề và phần bài làm đã làm}\label{tab:tongquan}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth} X@{}}
+\toprule
+\bfseries Gợi ý trong đề & \bfseries Bài làm \\
+\midrule
+\multicolumn{2}{@{}l}{\itshape Tiện ích (mục 3.1)} \\
+In bàn cờ đẹp hơn & Ba kiểu in; kiểu có khung in kèm số ô và số quân còn lại \\
+Xoay bàn theo người đang đi & Ba chế độ: cố định, chỉ xoay bàn, xoay cả bàn lẫn số ô \\
+Số ô theo người đang đi & Đổi số ô bằng một phép trừ, dùng chung cho mọi kích thước bàn \\
+Chọn quân rồi chọn nước trong danh sách & Áp dụng cả lúc ăn chuỗi, có lựa chọn chọn lại quân khác \\
+Thông báo lỗi rõ hơn & 5 lỗi ở ô xuất phát, 7 lỗi ở ô đáp, thêm 7 lỗi riêng cho các luật nâng cao \\
+Thắng khi đối thủ bị chặn hết nước & Có trong mọi chế độ, kể cả ván mặc định \\
+Cầu hòa & Lời cầu hòa tự hết hạn; máy tự quyết nhận hay từ chối \\
+Chơi lại không thoát chương trình & Menu chính và lệnh \code{r}, chơi lại được cả thế cờ tự xếp \\
+\multicolumn{2}{@{}l}{\itshape Tự đề xuất} \\
+-- & Biên bản ván đấu theo ký hiệu chuẩn, đi lại tới 200 lượt \\
+-- & Hòa sau 40 nước không ăn quân và không đi quân thường \\
+-- & Trình xếp thế cờ, lệnh trợ giúp, trang tóm tắt luật \\
+\multicolumn{2}{@{}l}{\itshape Luật (mục 3.2)} \\
+Bắt buộc ăn & Một bit luật, có hiệu lực ở cả hai kiểu nhập và ở máy \\
+Bàn 10$\times$10, 15 hoặc 20 quân & Cùng một mã nguồn cho mọi kích thước bàn \\
+Biến thể khác: vua bay, quân thường đi lùi & 7 bit luật ghép tùy ý; 4 bộ luật có sẵn: English, International, Brazilian, Russian \\
+Phần khó hơn & Luật ăn nhiều quân nhất bằng đệ quy; máy chơi 3 mức với negamax và cắt tỉa alpha-beta \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Hiển thị và cách nhập}
 
-\paragraph{Bàn cờ có khung} Ở kiểu in của đề, người chơi phải tự đếm mới biết quân mình đứng ô số mấy, và đây là chỗ hay gõ sai nhất. \code{display\_framed} in mỗi ô tối kèm số ô và quân đứng trên đó, thêm khung và dòng đếm quân. Số ô lấy qua \code{sq\_of\_cell} nên luôn khớp với cách đánh số đang dùng.
+\paragraph{Bàn cờ có khung} Đề chỉ gợi ý in bàn ``đẹp hơn''. Cái khó thật sự của kiểu in trong đề là người chơi phải tự đếm mới biết quân mình đứng ô số mấy, và đây là chỗ hay gõ sai nhất. Vì vậy \code{display\_framed} in mỗi ô tối kèm số ô và quân đứng trên đó, thêm khung và một dòng đếm quân hai bên. Số ô lấy qua \code{sq\_of\_cell} nên luôn khớp với cách đánh số đang dùng, kể cả khi bàn đã xoay hay là bàn 10$\times$10. Kiểu in của đề và kiểu để trống ô sáng vẫn chọn được trong \emph{Settings}.
 
-\begin{lstlisting}[style=screen,caption={Ba hàng đầu của bàn cờ có khung}]
-  +----+----+----+----+----+----+----+----+
-  |    | 1 r|    | 2 r|    | 3 r|    | 4 r|
-  +----+----+----+----+----+----+----+----+
-  | 5 r|    | 6 r|    | 7 r|    | 8 r|    |
-  +----+----+----+----+----+----+----+----+
-  |    | 9 r|    |10 r|    |11 r|    |12 .|
-\end{lstlisting}
+\chenhinh{screenshots/03-ban-co-co-khung}{Bàn cờ có khung và số ô}{fig:ban-khung}
 
-\paragraph{Xoay bàn và số ô}\label{sec:xoay} Hai người ngồi đối diện dùng chung một màn hình thì bên Đỏ phải nhìn bàn ngược. Đầu mỗi lượt, \code{set\_perspective} bật hai cờ \code{view\_flip} và \code{num\_flip} theo tùy chọn và theo bên đang đi. Hai hàm in bàn lấy ô ở vị trí (hàng, cột) trên màn hình qua \code{screen\_cell}; khi xoay, cả hai tọa độ đổi thành $n-1-x$. Xoay bàn 180° biến ô $k$ thành ô $N+1-k$ với $N$ là tổng số ô tối, nên \code{cell\_of\_sq} và \code{sq\_of\_cell} chỉ thêm một phép trừ. Khi đó ô góc dưới bên trái của Đỏ cũng là ô~29, giống hình~11 của đề.
+\paragraph{Xoay bàn và số ô}\label{sec:xoay} Đề tách hai gợi ý: xoay bàn, và đổi số ô theo người đang đi. Bài làm gom cả hai vào một tùy chọn ba mức: Đen luôn ở dưới; xoay bàn nhưng giữ số ô chuẩn; xoay cả bàn lẫn số ô. Mức thứ hai có ích khi hai người muốn nhìn bàn theo phía mình mà vẫn ghi biên bản theo ký hiệu chuẩn. Đầu mỗi lượt, \code{set\_perspective} bật hai cờ \code{view\_flip} và \code{num\_flip}. Hai hàm in bàn lấy ô ở vị trí (hàng, cột) trên màn hình qua \code{screen\_cell}; khi xoay, cả hai tọa độ đổi thành $n-1-x$. Xoay bàn 180° biến ô $k$ thành ô $N+1-k$ với $N$ là tổng số ô tối, nên \code{cell\_of\_sq} và \code{sq\_of\_cell} chỉ thêm một phép trừ. Khi đó ô góc dưới bên trái của Đỏ cũng là ô~29, đúng như hình~11 của đề.
 
-\paragraph{Chọn nước đi từ danh sách} Người mới chơi thường không biết quân nào đi được và đi tới đâu, nhất là khi bật luật bắt buộc ăn. Vì \code{legal\_buf} đã có sẵn mọi bước hợp lệ, kiểu nhập này chỉ cần lọc và in: \code{list\_movable} in các quân có nước đi, \code{list\_moves} in nước đi của quân được chọn kèm số thứ tự, \code{nth\_move} lấy nước thứ $k$. Giữa chuỗi ăn, danh sách của quân đang ăn hiện ra ngay và không có lựa chọn quay lại.
+\chenhinh{screenshots/06-xoay-ban-luot-do}{Lượt của Đỏ khi bật xoay cả bàn lẫn số ô}{fig:xoay}
 
-\begin{lstlisting}[style=screen,caption={Nhập nước đi bằng cách chọn trong danh sách}]
-Black's turn.
-Pieces that can move: 21 22 23 24
-Choose a piece: 22
-Moves for 22:
- 1) 22-17
- 2) 22-18
- 0) choose another piece
-Your choice:
-\end{lstlisting}
+\paragraph{Chọn nước đi từ danh sách} Người mới chơi thường không biết quân nào đi được và đi tới đâu, nhất là khi bật luật bắt buộc ăn. Đề gợi ý cho chọn quân rồi chọn nước. Bài làm làm thêm một bước trước đó: in luôn danh sách các quân đang có nước đi, nên người chơi không phải đoán. Vì \code{legal\_buf} đã chứa mọi bước hợp lệ, kiểu nhập này chỉ cần lọc và in: \code{list\_movable} in các quân có nước đi, \code{list\_moves} in nước đi của quân được chọn kèm số thứ tự, \code{nth\_move} lấy nước thứ $k$. Chọn \code{0} để quay lại chọn quân khác. Giữa chuỗi ăn, danh sách của quân đang ăn hiện ra ngay và không có lựa chọn quay lại, vì chuỗi ăn là bắt buộc.
 
-\paragraph{Thông báo lỗi chi tiết} Câu \code{Not a valid move!} không cho biết sai ở đâu. Ở các ván mở từ menu, ô xuất phát được kiểm tra ngay khi gõ: không phải số, ngoài bàn, ô trống, quân đối phương hay quân không có nước đi. Nếu ô đáp sai, \code{explain\_landing} tính khoảng cách hàng và cột giữa hai ô rồi xét lần lượt: ô đáp có quân, không cùng đường chéo, quân thường đi lùi, đi quá xa, không có gì để nhảy qua, nhảy qua quân mình, hay đang ăn chuỗi mà đi nước khác. Câu thông báo vẫn mở đầu và kết thúc như trong đề.
+\chenhinh{screenshots/04-chon-tu-danh-sach}{Nhập nước đi bằng cách chọn trong danh sách}{fig:danh-sach}
 
-\begin{lstlisting}[style=screen,caption={Một vài thông báo lỗi}]
-Not a valid move! Square 13 is not on a diagonal from square 21. Try again.
-Not a valid move! The piece on square 9 belongs to Red. Try again.
-Not a valid move! You must keep capturing with the piece on square 15. Try again.
-\end{lstlisting}
+\paragraph{Thông báo lỗi chi tiết} Câu \code{Not a valid move!} không cho biết sai ở đâu. Ở các ván mở từ menu, ô xuất phát được kiểm tra ngay khi gõ, với 5 trường hợp: không phải số, ngoài bàn, ô trống, quân đối phương, quân không có nước đi. Nếu ô đáp sai, \code{explain\_landing} tính khoảng cách hàng và cột giữa hai ô rồi xét lần lượt 7 trường hợp: ô đáp có quân, không cùng đường chéo, quân thường đi lùi, đi quá xa, không có gì để nhảy qua, nhảy qua quân mình, đang ăn chuỗi mà đi nước khác. Các luật nâng cao có thêm 7 thông báo riêng: phải ăn khi có thể, quân này không ăn được trong khi phải ăn, nhảy qua quân đã bị ăn trong lượt, quân mình chắn đường vua bay, nhảy qua hai quân một lúc, phải chọn chuỗi ăn nhiều nhất, phải đáp vào ô còn ăn tiếp được. Câu thông báo vẫn mở đầu và kết thúc như trong đề, chỉ chèn lý do vào giữa.
+
+\chenhinh{screenshots/05-thong-bao-loi}{Một vài thông báo lỗi chi tiết}{fig:loi}
 
 \section{Luồng chơi}
 
-\paragraph{Bị chặn hết nước} Đã có sẵn nhờ phép kiểm tra ``\code{gen\_legal} trả về 0'' ở chương trước.
+\paragraph{Bị chặn hết nước} Đề xếp trường hợp này vào phần mở rộng. Trong bài làm, nó không cần mã riêng: đầu mỗi lượt \code{gen\_legal} sinh mọi nước hợp lệ, trả về 0 nghĩa là bên đang đi thua, dù còn quân hay không. Vì thế điều kiện này có hiệu lực ở mọi bộ luật và cả trong ván mặc định. Ở ván mở từ menu, chương trình còn nói rõ lý do thua là hết quân hay hết nước.
 
-\paragraph{Cầu hòa} Nhiều tàn cuộc không bên nào thắng nổi. Biến \code{draw\_offer} giữ một bit cho mỗi màu; lệnh \code{d} bật bit của bên đang đi, và nếu bit của bên kia đã bật thì ván hòa. Hết một lượt, chương trình chỉ giữ bit của bên vừa đi, nên lời cầu hòa mà đối thủ không nhận ngay sẽ tự hết hiệu lực.
+\chenhinh{screenshots/07-bi-chan-het-nuoc}{Đỏ còn quân nhưng bị chặn hết nước nên thua}{fig:bi-chan}
 
-\paragraph{Chơi lại} Chương trình có menu chính; ván mở từ menu khi kết thúc sẽ quay về menu. Lệnh \code{r} nạp lại bản lưu thế cờ đầu ván (mục~\ref{sec:state}), nên chơi lại đúng cả một thế cờ tự xếp.
+\paragraph{Cầu hòa} Đề chỉ yêu cầu hai bên cùng đồng ý thì hòa. Bài làm xử lý thêm hai chỗ đề không nói tới. Thứ nhất, lời cầu hòa không treo mãi: biến \code{draw\_offer} giữ một bit cho mỗi màu, lệnh \code{d} bật bit của bên đang đi, nếu bit bên kia đã bật thì ván hòa; hết một lượt, chương trình chỉ giữ bit của bên vừa đi, nên lời cầu hòa mà đối thủ không nhận ngay sẽ tự hết hiệu lực. Thứ hai, khi chơi với máy, máy tự quyết định nhận hay không dựa vào hàm lượng giá.
 
-\paragraph{Biên bản và đi lại} Đề có giới thiệu cách ghi nước đi nhưng không bắt dùng. Sau mỗi bước, \code{log\_add} ghi một word gồm ô đi, ô đến, cờ ăn quân và màu quân; lệnh \code{l} in mỗi lượt một dòng, các bước của một chuỗi nằm chung dòng như \code{15x24 24x31}. Để sửa một lần gõ nhầm, đầu mỗi lượt \code{undo\_mark} cất một bản thế cờ vào \code{undo\_stack} (200 bản, đầy thì bỏ bản cũ nhất); lệnh \code{u} nạp lại bản của lượt trước, và khi chơi với máy thì lùi luôn nước của máy. Độ dài biên bản nằm trong thế cờ nên biên bản tự ngắn lại theo.
+\chenhinh{screenshots/08-cau-hoa}{Hai bên cùng đồng ý hòa}{fig:cau-hoa}
 
-\paragraph{Hòa sau 40 nước} Hai vua đuổi nhau có thể kéo dài mãi. \code{apply\_step} tăng \code{quiet\_plies} khi một vua đi mà không ăn và đặt lại 0 khi có ăn quân hoặc quân thường di chuyển; đếm tới 80 (40 nước mỗi bên) thì hòa.
+\paragraph{Menu và chơi lại} Chương trình có menu chính gồm ván mới, cài đặt, xếp thế cờ và tóm tắt luật; ván mở từ menu khi kết thúc sẽ quay về menu. Trong ván, lệnh \code{r} nạp lại bản lưu thế cờ đầu ván (mục~\ref{sec:state}). Nhờ lưu thế cờ thay vì gọi lại hàm xếp quân, ván bắt đầu từ một thế cờ tự xếp cũng chơi lại đúng thế cờ đó.
 
-\paragraph{Xếp thế cờ} Muốn thử phong vua giữa chuỗi thì phải đi hàng chục nước mới tới. \code{editor\_run} nhận lệnh như \code{b 14}, \code{R 9}, \code{x 14}, mỗi lệnh ghi một byte vào mảng bàn cờ; khi bắt đầu chơi, số quân được đếm lại rồi gọi \code{game\_run} như ván bình thường. Phần này cũng dùng để dựng thế cờ cho các test theo hình của đề. Ngoài ra lệnh \code{h} in danh sách lệnh, mục \emph{How to play} trong menu tóm tắt luật.
+\chenhinh{screenshots/09-menu-chinh}{Menu chính}{fig:menu}
+
+\paragraph{Biên bản và đi lại} \emph{Tự đề xuất.} Đề có giới thiệu cách ghi nước đi nhưng không dùng tới. Biên bản giúp xem lại ván và là cách duy nhất để biết mình đã đi sai ở đâu. Sau mỗi bước, \code{log\_add} ghi một word gồm ô đi, ô đến, cờ ăn quân và màu quân; lệnh \code{l} in mỗi lượt một dòng, các bước của một chuỗi nằm chung dòng như \code{15x24 24x31}, đúng ký hiệu ở mục 1.3 của đề. Để sửa một lần gõ nhầm, đầu mỗi lượt \code{undo\_mark} cất một bản thế cờ vào \code{undo\_stack} (200 bản, đầy thì bỏ bản cũ nhất); lệnh \code{u} nạp lại bản của lượt trước, và khi chơi với máy thì lùi luôn nước của máy. Độ dài biên bản nằm trong thế cờ, nên đi lại thì biên bản cũng tự ngắn lại.
+
+\chenhinh{screenshots/10-bien-ban-va-di-lai}{Biên bản ván đấu và lệnh đi lại}{fig:bien-ban}
+
+\paragraph{Hòa sau 40 nước} \emph{Tự đề xuất.} Khi mỗi bên chỉ còn vua, hai bên có thể đuổi nhau mãi và ván không bao giờ kết thúc. \code{apply\_step} tăng \code{quiet\_plies} khi một vua đi mà không ăn, đặt lại 0 khi có ăn quân hoặc quân thường di chuyển; đếm tới 80 (40 nước mỗi bên) thì xử hòa.
+
+\chenhinh{screenshots/11-hoa-40-nuoc}{Ván tự hòa sau 40 nước chỉ có vua đi}{fig:hoa-40}
+
+\paragraph{Xếp thế cờ} \emph{Tự đề xuất.} Muốn thử phong vua giữa chuỗi như hình~8 của đề thì phải đi hàng chục nước mới tới. Trình xếp thế cờ \code{editor\_run} nhận lệnh như \code{b 14}, \code{R 9}, \code{x 14}, mỗi lệnh ghi một byte vào mảng bàn cờ; lệnh \code{t} đổi bên đi trước, \code{p} bắt đầu chơi. Khi bắt đầu, số quân được đếm lại rồi gọi \code{game\_run} như một ván bình thường. Mọi hình trong đề đều dựng lại được bằng cách này. Ngoài ra lệnh \code{h} trong ván in danh sách lệnh, mục \emph{How to play} trong menu tóm tắt luật.
+
+\chenhinh{screenshots/12-xep-the-co}{Dựng thế cờ hình 8 của đề bằng trình xếp thế cờ}{fig:xep-the-co}
 
 \section{Bộ luật dưới dạng tập bit}
 
-Mọi luật tùy chọn gom vào một word \code{rule\_flags}, mỗi bit một luật (bảng~\ref{tab:rules}); tất cả bằng 0 là luật của đề. Phần sinh nước đi và phần thực hiện nước đi đọc các bit này đúng chỗ luật có tác dụng, nên các luật ghép với nhau tùy ý. Kích thước bàn và số hàng quân cũng thuộc bộ luật.
+Đề gợi ý ba hướng về luật: bắt buộc ăn, bàn 10$\times$10, và các biến thể khác. Nếu làm từng biến thể thành một nhánh mã riêng thì mỗi luật mới lại phải sửa cả phần sinh nước đi lẫn phần thực hiện nước đi. Bài làm tách mỗi điểm khác nhau giữa các biến thể thành một bit trong word \code{rule\_flags} (bảng~\ref{tab:rules}); tất cả bằng 0 là luật của đề. Phần sinh nước đi và phần thực hiện nước đi đọc các bit này đúng chỗ luật có tác dụng, nên các luật ghép với nhau tùy ý: có thể chơi bàn 10$\times$10 với vua bay mà không bắt buộc ăn, một tổ hợp không có trong luật chính thức nào. Kích thước bàn và số hàng quân cũng thuộc bộ luật.
 
 \begin{table}[ht]
 \centering\small
@@ -74,7 +99,7 @@ RULE\_REMOVE\_LATE & Quân bị ăn chỉ được nhấc khỏi bàn khi hết 
 \end{tabularx}
 \end{table}
 
-Mỗi bộ luật có sẵn là một dòng trong bảng \code{presets} của \code{settings.asm} (bảng~\ref{tab:presets}). Menu cài đặt cũng chạy theo bảng: mỗi dòng gồm nhãn, địa chỉ biến, số giá trị và bảng tên giá trị, nên trang cài đặt chung và trang luật tùy chỉnh dùng chung hàm \code{run\_menu}.
+Mỗi bộ luật có sẵn là một dòng trong bảng \code{presets} của \code{settings.asm} (bảng~\ref{tab:presets}). Menu cài đặt cũng chạy theo bảng: mỗi dòng gồm nhãn, địa chỉ biến, số giá trị và bảng tên giá trị, nên trang cài đặt chung và trang luật tùy chỉnh dùng chung hàm \code{run\_menu}. Thêm một tùy chọn mới chỉ cần thêm một dòng dữ liệu.
 
 \begin{table}[ht]
 \centering\small
@@ -93,21 +118,31 @@ Russian & 8$\times$8 & có & -- & có & có & ngay & cuối lượt \\
 \end{tabular}
 \end{table}
 
+\chenhinh{screenshots/13-cai-dat-bo-luat}{Trang cài đặt: kiểu in, góc nhìn, kiểu nhập, bộ luật, đối thủ}{fig:cai-dat}
+
+\chenhinh{screenshots/14-luat-tuy-chinh}{Trang luật tùy chỉnh, bật tắt từng bit luật}{fig:tuy-chinh}
+
 \section{Bắt buộc ăn và bàn 10\texorpdfstring{$\times$}{x}10}
 
-Bắt buộc ăn là luật chính thức của checkers mà bản tối thiểu được phép bỏ qua. \code{gen\_legal} vốn sinh nước ăn trước; nếu có ít nhất một nước ăn và bit \code{RULE\_MUST\_CAPTURE} bật thì hàm dừng, không sinh nước đi thường. Mọi phần khác đều tra \code{legal\_buf}, nên luật có hiệu lực ngay ở cả hai kiểu nhập và ở máy.
+Bắt buộc ăn là luật chính thức của checkers mà bản tối thiểu được phép bỏ qua. \code{gen\_legal} vốn sinh nước ăn trước; nếu có ít nhất một nước ăn và bit \code{RULE\_MUST\_CAPTURE} bật thì hàm dừng, không sinh nước đi thường. Mọi phần khác đều tra \code{legal\_buf}, nên luật có hiệu lực ngay ở cả hai kiểu nhập, ở thông báo lỗi và ở máy mà không phải sửa các phần đó.
 
-Với bàn 10$\times$10, chỉ cần đặt \code{board\_n = 10} và số hàng quân là 3 (15 quân) hoặc 4 (20 quân). \code{board\_clear} tính lại $w$, bốn hướng và hai bảng tra cho 50 ô, \code{board\_reset} xếp quân theo số hàng. Không có dòng mã nào viết riêng cho bàn lớn.
+\chenhinh{screenshots/15-bat-buoc-an}{Bắt buộc ăn: nước đi thường bị từ chối khi đang có nước ăn}{fig:bat-buoc-an}
+
+Đề chỉ nói tới bàn 10$\times$10 với 15 hoặc 20 quân. Bài làm hỗ trợ cả hai, và không có dòng mã nào viết riêng cho bàn lớn: chỉ cần đặt \code{board\_n = 10} và số hàng quân là 3 (15 quân) hoặc 4 (20 quân). \code{board\_clear} tính lại độ rộng mảng có viền, bốn hướng và hai bảng tra cho 50 ô, \code{board\_reset} xếp quân theo số hàng. Kiểu in có khung đánh số tới ô~50, và máy chơi cũng đi được trên bàn lớn mà không cần sửa gì.
+
+\chenhinh{screenshots/16-ban-10x10}{Bàn 10\texorpdfstring{$\times$}{x}10 với 20 quân mỗi bên}{fig:ban-10}
 
 \section{Vua bay và quân chưa nhấc khỏi bàn}\label{sec:ghost}
 
-Vua bay và quân thường ăn lùi là chỗ khác nhau chính giữa International, Brazilian, Russian với luật Anh. Trong \code{gen\_simple}, nếu quân là vua và \code{RULE\_FLYING} bật thì sau mỗi ô đáp lại cộng tiếp hướng đi cho tới khi gặp ô khác~0. Trong \code{gen\_captures} (mã nguồn~\ref{lst:gencap}), vua bay trượt qua các ô trống để tìm quân bị ăn (nhãn \code{gc\_approach}), rồi mỗi ô trống phía sau quân đó là một ô đáp (nhãn \code{gc\_land}). Với quân thường, phép lọc hướng được bỏ qua khi \code{RULE\_JUMP\_BACK} bật.
+Đề gợi ý các biến thể có vua bay và quân thường đi lùi. Đây là chỗ khác nhau chính giữa International, Brazilian, Russian với luật Anh. Trong \code{gen\_simple}, nếu quân là vua và \code{RULE\_FLYING} bật thì sau mỗi ô đáp lại cộng tiếp hướng đi cho tới khi gặp ô khác~0. Trong \code{gen\_captures} (mã nguồn~\ref{lst:gencap}), vua bay trượt qua các ô trống để tìm quân bị ăn (nhãn \code{gc\_approach}), rồi mỗi ô trống phía sau quân đó là một ô đáp (nhãn \code{gc\_land}). Với quân thường, phép lọc hướng được bỏ qua khi \code{RULE\_JUMP\_BACK} bật.
 
-Khi vua bay ăn chuỗi, quân bị ăn phải nằm lại trên bàn tới hết lượt và không được nhảy qua lần thứ hai. Chương trình đánh dấu quân đó bằng bit \code{GHOST} thay vì xóa. Ô có \code{GHOST} khác~0 nên vẫn chắn đường, còn \code{gen\_captures} bỏ qua nó khi tìm quân để ăn. Hết lượt, \code{apply\_step} quét bàn xóa các ô mang bit này; trên màn hình chúng hiện là \code{x}.
+Làm vua bay đúng luật đòi hỏi xử lý một chi tiết mà đề không nhắc tới: khi vua bay ăn chuỗi, quân bị ăn phải nằm lại trên bàn tới hết lượt và không được nhảy qua lần thứ hai. Nếu xóa quân ngay như luật Anh, vua có thể vòng lại đi qua ô đó và ăn được những chuỗi mà luật không cho. Chương trình đánh dấu quân đó bằng bit \code{GHOST} thay vì xóa. Ô có \code{GHOST} khác~0 nên vẫn chắn đường, còn \code{gen\_captures} bỏ qua nó khi tìm quân để ăn. Hết lượt, \code{apply\_step} quét bàn xóa các ô mang bit này; trên màn hình chúng hiện là \code{x}.
+
+\chenhinh{screenshots/17-vua-bay-quan-x}{Vua bay giữa chuỗi ăn, quân đã bị ăn hiện là x}{fig:vua-bay}
 
 \section{Luật ăn nhiều quân nhất}
 
-Với luật này, một bước có hợp lệ hay không phụ thuộc vào cả chuỗi phía sau nó, nên đây là phần khó nhất về thuật toán. \code{filter\_jumps} chấm điểm từng nước ăn bằng \code{chain\_len} (mã nguồn~\ref{lst:chainlen}): cất thế cờ, thực hiện nước ăn ngay trên bàn cờ thật, gọi đệ quy cho từng nước ăn tiếp theo, lấy giá trị lớn nhất rồi trả thế cờ về. Chỉ những nước đạt điểm cao nhất được giữ lại trong \code{legal\_buf}. Bộ lọc chạy ở mọi bước của chuỗi nên người chơi bị giữ trên chuỗi dài nhất tới cuối.
+Đây là phần bài làm tự chọn ở gợi ý ``phần khó hơn''. Với luật này, một bước có hợp lệ hay không phụ thuộc vào cả chuỗi phía sau nó, nên không thể kiểm tra từng bước một như các luật khác. \code{filter\_jumps} chấm điểm từng nước ăn bằng \code{chain\_len} (mã nguồn~\ref{lst:chainlen}): cất thế cờ, thực hiện nước ăn ngay trên bàn cờ thật, gọi đệ quy cho từng nước ăn tiếp theo, lấy giá trị lớn nhất rồi trả thế cờ về. Chỉ những nước đạt điểm cao nhất được giữ lại trong \code{legal\_buf}. Bộ lọc chạy ở mọi bước của chuỗi nên người chơi bị giữ trên chuỗi dài nhất tới cuối.
 
 Mỗi tầng đệ quy cần một mảng riêng cho các nước ăn tiếp theo, và mảng này được cấp ngay trong khung stack: mỗi lần gọi trừ \code{\$sp} đi 176 byte, gồm 16 byte cho bốn thanh ghi cần giữ và 160 byte cho tối đa 40 nước.
 
@@ -115,10 +150,14 @@ Mỗi tầng đệ quy cần một mảng riêng cho các nước ăn tiếp the
 
 Luật Russian không bắt ăn nhiều nhất, nhưng vua bay phải đáp xuống ô mà từ đó còn ăn tiếp được nếu có ô như vậy. \code{filter\_jumps} thử từng ô đáp xem chuỗi có tiếp tục không và bỏ những ô đáp cụt khi cùng quân bị ăn đó còn ô đáp tốt hơn.
 
+\chenhinh{screenshots/18-an-nhieu-nhat}{Chỉ chuỗi ăn được nhiều quân nhất được chấp nhận}{fig:nhieu-nhat}
+
 \section{Máy chơi cùng}
 
-Có máy thì một người cũng chơi và thử được chương trình. Máy cầm quân Đỏ với ba mức. Mức dễ chọn ngẫu nhiên một bước trong \code{legal\_buf} bằng syscall 42. Hai mức còn lại dùng negamax có cắt tỉa alpha-beta, nhìn trước 2 hoặc 4 lượt. Hàm \code{search} thử từng nước trên bàn cờ thật bằng \code{snap\_push}, \code{apply\_step}, \code{snap\_pop}, nên tự tuân theo mọi bộ luật mà không cần mã riêng. Một chuỗi ăn được tính là một lượt: nếu sau một bước lượt chưa đổi thì lời gọi đệ quy giữ nguyên độ sâu và cửa sổ alpha-beta, không đổi dấu.
+\emph{Tự đề xuất.} Có máy thì một người cũng chơi và thử được chương trình. Máy cầm quân Đỏ với ba mức. Mức dễ chọn ngẫu nhiên một bước trong \code{legal\_buf} bằng syscall 42. Hai mức còn lại dùng negamax có cắt tỉa alpha-beta, nhìn trước 2 hoặc 4 lượt. Hàm \code{search} thử từng nước trên bàn cờ thật bằng \code{snap\_push}, \code{apply\_step}, \code{snap\_pop}, nên tự tuân theo mọi bộ luật mà không cần mã riêng. Một chuỗi ăn được tính là một lượt: nếu sau một bước lượt chưa đổi thì lời gọi đệ quy giữ nguyên độ sâu và cửa sổ alpha-beta, không đổi dấu.
 
-Danh sách nước đi là biến toàn cục và sẽ bị ghi đè khi đệ quy, nên mỗi tầng chép danh sách của mình lên stack. Số nước không biết trước, vì vậy hàm trừ \code{\$sp} một lượng tính lúc chạy, dùng \code{\$fp} nhớ đáy khung và trả stack bằng \code{move \$sp, \$fp}.
+Danh sách nước đi là biến toàn cục và sẽ bị ghi đè khi đệ quy, nên mỗi tầng chép danh sách của mình lên stack. Số nước không biết trước, vì vậy hàm trừ \code{\$sp} một lượng tính lúc chạy, dùng \code{\$fp} nhớ đáy khung và trả stack bằng \code{move \$sp, \$fp}. Đây là phần dùng stack phức tạp nhất trong bài.
 
 Hàm lượng giá đếm quân: quân thường 100 điểm, vua 180 (300 nếu là vua bay), cộng 3 điểm cho mỗi hàng quân thường đã tiến. Khi người chơi cầu hòa, máy chỉ đồng ý nếu lượng giá cho thấy nó đang kém thế.
+
+\chenhinh{screenshots/19-may-choi}{Chơi với máy: máy in nước đi của mình theo ký hiệu chuẩn}{fig:may-choi}

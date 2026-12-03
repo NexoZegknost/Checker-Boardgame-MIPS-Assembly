@@ -2,21 +2,9 @@
 
 \section{In bàn cờ}
 
-\code{display\_plain} in bàn theo mẫu của đề: ô tối trống là \code{0}, quân thường là \code{r}, \code{b}, vua là \code{R}, \code{B}. Đề để trống ô sáng, còn chương trình mặc định in ô sáng là \code{\_} cho các cột thẳng hàng, dễ đếm; kiểu để trống vẫn chọn được trong \emph{Settings}. Ký tự của một ô lấy từ một bảng 8 ký tự theo ba bit thấp của ô. Bàn được in lại đầu mỗi lượt và sau từng bước của một chuỗi ăn.
+\code{display\_plain} in bàn theo mẫu của đề: ô tối trống là \code{0}, quân thường là \code{r}, \code{b}, vua là \code{R}, \code{B}. Ô sáng in là \code{\_} như mẫu của đề, nhờ đó các cột thẳng hàng và dễ đếm; kiểu để trống ô sáng vẫn chọn được trong \emph{Settings}. Ký tự của một ô lấy từ một bảng 8 ký tự theo ba bit thấp của ô. Bàn được in lại đầu mỗi lượt và sau từng bước của một chuỗi ăn.
 
-\begin{lstlisting}[style=screen,caption={Bàn cờ lúc bắt đầu và lời nhắc nhập nước đi}]
-_ r _ r _ r _ r
-r _ r _ r _ r _
-_ r _ r _ r _ r
-0 _ 0 _ 0 _ 0 _
-_ 0 _ 0 _ 0 _ 0
-b _ b _ b _ b _
-_ b _ b _ b _ b
-b _ b _ b _ b _
-Black's turn.
-Enter starting square: 21
-Enter landing square: 17
-\end{lstlisting}
+\chenhinh{screenshots/01-ban-co-dau-van}{Bàn cờ lúc bắt đầu và lời nhắc nhập nước đi}{fig:ban-dau}
 
 \section{Đọc dữ liệu nhập}
 
@@ -44,25 +32,10 @@ Hình~\ref{fig:loop} là vòng lặp trong \code{game\_run}. Khi chuỗi ăn cò
 \caption{Vòng lặp một ván đấu}\label{fig:loop}
 \end{figure}
 
-\begin{lstlisting}[style=screen,caption={Ví dụ trong đề: Đỏ đi 9x18 rồi phải ăn tiếp}]
-Red's turn.
-Enter starting square: 9
-Enter landing square: 18
-Captured Black's piece.
-_ 0 _ 0 _ 0 _ 0
-0 _ 0 _ 0 _ 0 _
-_ 0 _ 0 _ 0 _ 0
-0 _ 0 _ B _ 0 _
-_ 0 _ r _ 0 _ 0
-0 _ B _ B _ 0 _
-_ 0 _ 0 _ 0 _ 0
-0 _ 0 _ 0 _ 0 _
-Chaining possible.
-Enter landing square:
-\end{lstlisting}
+\chenhinh{screenshots/02-an-chuoi-9x18}{Ví dụ trong đề: Đỏ đi 9x18 rồi phải ăn tiếp}{fig:chuoi-9x18}
 
 \section{Kết thúc ván}
 
 Đầu mỗi lượt, nếu \code{gen\_legal} trả về 0 thì bên đang đi thua. Phép kiểm tra này bắt được cả trường hợp hết quân (bắt buộc) lẫn trường hợp còn quân nhưng bị chặn hết.
 
-Ván mở ngay khi chạy chương trình nói đúng từng câu như trong đề: hỏi đủ ô xuất phát và ô đáp rồi mới kiểm tra, sai thì chỉ in \code{Not a valid move! Try again.}, có người thắng thì in \code{Black wins!} hoặc \code{Red wins!} rồi dừng. Các ván mở từ menu dùng thông báo chi tiết hơn ở chương~\ref{chap:mo-rong}. Tách hai chế độ như vậy để có thể nạp sẵn toàn bộ nước đi và so kết quả với một bản mẫu đến từng ký tự (mục~\ref{sec:games}).
+Ván mở ngay khi chạy chương trình nói đúng từng câu như trong đề: hỏi đủ ô xuất phát và ô đáp rồi mới kiểm tra, sai thì chỉ in \code{Not a valid move! Try again.}, có người thắng thì in \code{Black wins!} hoặc \code{Red wins!} rồi dừng. Các ván mở từ menu dùng thông báo chi tiết hơn ở chương~\ref{chap:mo-rong}. Tách hai chế độ như vậy để ván mặc định giữ đúng định dạng của đề, còn các phần mở rộng không làm thay đổi nó.

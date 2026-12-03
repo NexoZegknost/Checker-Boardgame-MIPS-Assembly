@@ -90,7 +90,12 @@
   \renewcommand{\chaptermark}[1]{\markboth{\appendixname\ \thechapter}{}}%
   \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\ }}%
   \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{5.6em}}}
-\AtEndDocument{\ifphanchinh\label{LastMainPage}\fi}
+% Ghi nhãn trang cuối thẳng vào .aux sau khi đóng trang cuối (một \label ở đây
+% rơi vào trang không được xuất nên chân trang hiện "??")
+\makeatletter
+\AtEndDocument{\ifphanchinh\clearpage
+  \immediate\write\@auxout{\string\newlabel{LastMainPage}{{}{\the\numexpr\value{page}-1\relax}{}{}{}}}\fi}
+\makeatother
 
 % Chương không đánh số ở phần đầu (vẫn vào mục lục): \ChuongPhu{Lời cảm ơn}
 \newcommand{\ChuongPhu}[1]{%
